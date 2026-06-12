@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CAS VILAFRANQUER</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
+:root{
+  --bg:#F0F2F5;--sf:#FFF;--sf2:#F7F8FA;--sf3:#EFF1F5;
+  --bd:#E2E6ED;--bd2:#C8CDD8;
+  --tx:#111827;--tx2:#4B5563;--tx3:#9CA3AF;
+  --red:#C0392B;--redd:#922B21;--redbg:#FEF2F2;--redlt:#FECACA;
+  --green:#065F46;--greend:#047857;--greenbg:#ECFDF5;--greenlt:#A7F3D0;
+  --amber:#92400E;--amberbg:#FFFBEB;--amberlt:#FDE68A;
+  --blue:#1E40AF;--bluebg:#EFF6FF;--bluelt:#BFDBFE;
+  --r:12px;--rs:8px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;background:var(--bg);color:var(--tx);font-family:'Inter',sans-serif;font-size:14px;overflow:hidden;}
+.app{display:flex;flex-direction:column;height:100vh;}
+
+/* TOPBAR */
+.topbar{background:#111827;padding:0 14px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;height:58px;border-bottom:2px solid var(--red);}
+.tlogo{display:flex;align-items:center;gap:10px;}
+.tname{font-size:13px;font-weight:800;color:#fff;}
+.tsub{font-size:9px;color:rgba(255,255,255,.45);letter-spacing:.8px;text-transform:uppercase;margin-top:1px;}
+.tright{display:flex;align-items:center;gap:8px;}
+.ltime{font-size:11px;color:rgba(255,255,255,.4);font-family:'JetBrains Mono',monospace;}
+.lock-btn{display:flex;align-items:center;gap:5px;padding:6px 11px;border-radius:20px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);cursor:pointer;transition:all .2s;}
+.lock-btn.open{border-color:rgba(167,243,197,.5);background:rgba(167,243,197,.12);}
+.lock-icon{font-size:15px;}
+.lock-lbl{font-size:10px;font-weight:700;color:rgba(255,255,255,.7);}
+.lock-btn.open .lock-lbl{color:#A7F3D0;}
+.sdot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);}
+.sdot.sv{background:#FDE68A;animation:pulse 1s infinite;}
+
+/* CONTENT */
+.content{flex:1;overflow-y:auto;padding:12px;padding-bottom:74px;}
+.bnav{position:fixed;bottom:0;left:0;right:0;background:var(--sf);border-top:1px solid var(--bd);display:flex;z-index:100;}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 2px;border:none;background:none;color:var(--tx3);font-size:9px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;border-top:2px solid transparent;transition:all .15s;text-transform:uppercase;letter-spacing:.3px;}
+.nb .ni{font-size:20px;line-height:1;}
+.nb.active{color:var(--red);border-top-color:var(--red);}
+.panel{display:none;animation:fi .18s ease;}
+.panel.active{display:block;}
+@keyframes fi{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.stit{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--tx3);margin:14px 0 8px;}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.card-title{font-size:13px;font-weight:700;color:var(--tx);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+
+.kg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+.kpi{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:13px;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+.kpi-ic{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:8px;}
+.kpi-ic.red{background:var(--redbg);}
+.kpi-ic.green{background:var(--greenbg);}
+.kpi-ic.amber{background:var(--amberbg);}
+.kpi-ic.blue{background:var(--bluebg);}
+.kv{font-size:26px;font-weight:800;color:var(--tx);line-height:1;margin-bottom:2px;}
+.kl{font-size:10px;color:var(--tx3);font-weight:600;text-transform:uppercase;letter-spacing:.4px;}
+.ks{font-size:11px;color:var(--tx2);margin-top:3px;}
+
+.bdg{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap;border:1px solid;}
+.b-red{background:var(--redbg);color:var(--red);border-color:var(--redlt);}
+.b-green{background:var(--greenbg);color:var(--green);border-color:var(--greenlt);}
+.b-amber{background:var(--amberbg);color:var(--amber);border-color:var(--amberlt);}
+.b-blue{background:var(--bluebg);color:var(--blue);border-color:var(--bluelt);}
+.b-gray{background:var(--sf3);color:var(--tx2);border-color:var(--bd);}
+
+.btn{padding:9px 14px;border-radius:var(--rs);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;font-family:'Inter',sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;}
+.btn-primary{background:var(--red);color:#fff;border-color:var(--redd);}
+.btn-success{background:var(--greend);color:#fff;}
+.btn-danger{background:var(--redd);color:#fff;}
+.btn-outline{background:var(--sf);color:var(--tx2);border-color:var(--bd2);}
+.btn-ghost{background:transparent;color:var(--tx3);border:1px solid var(--bd);padding:6px 9px;}
+.btn-sm{padding:5px 10px;font-size:12px;}
+.btn-fw{width:100%;}
+
+.il{display:flex;flex-direction:column;gap:7px;}
+.it{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:12px 14px;display:flex;align-items:flex-start;gap:11px;cursor:pointer;transition:all .15s;box-shadow:0 1px 2px rgba(0,0,0,.05);}
+.it:active{background:var(--sf2);}
+.it-ic{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.it-ic.red{background:var(--redbg);}
+.it-ic.amber{background:var(--amberbg);}
+.it-ic.green{background:var(--greenbg);}
+.it-ic.blue{background:var(--bluebg);}
+.it-ic.gray{background:var(--sf3);}
+.ib{flex:1;min-width:0;}
+.itit{font-size:13px;font-weight:600;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.isub{font-size:11px;color:var(--tx3);margin-top:2px;line-height:1.45;}
+.ir{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;}
+
+.pw{height:5px;background:var(--sf3);border-radius:3px;overflow:hidden;margin-top:5px;}
+.pf{height:100%;border-radius:3px;}
+.p-red{background:var(--red);}
+.p-green{background:var(--greend);}
+.p-amber{background:#D97706;}
+.p-blue{background:#2563EB;}
+
+.al{border-radius:var(--rs);padding:10px 12px;display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;font-size:12px;line-height:1.5;border:1px solid;}
+.al-ico{font-size:15px;flex-shrink:0;margin-top:1px;}
+.al-red{background:var(--redbg);border-color:var(--redlt);color:var(--redd);}
+.al-amber{background:var(--amberbg);border-color:var(--amberlt);color:var(--amber);}
+.al-green{background:var(--greenbg);border-color:var(--greenlt);color:var(--green);}
+
+/* MODAL */
+.mo{display:none;position:fixed;inset:0;background:rgba(17,24,39,.6);z-index:200;align-items:flex-end;justify-content:center;}
+.mo.open{display:flex;}
+.md{background:var(--sf);border-radius:20px 20px 0 0;padding:8px 16px 28px;width:100%;max-width:540px;max-height:92vh;overflow-y:auto;}
+.md-handle{width:40px;height:4px;background:var(--bd2);border-radius:2px;margin:10px auto 16px;}
+.md-title{font-size:16px;font-weight:800;color:var(--tx);margin-bottom:16px;}
+.md-sect{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--tx3);margin:14px 0 8px;}
+.md-actions{display:flex;gap:8px;margin-top:16px;}
+
+/* LOGIN MODAL especial */
+.mo-login{display:none;position:fixed;inset:0;background:rgba(17,24,39,.85);z-index:300;align-items:center;justify-content:center;padding:20px;}
+.mo-login.open{display:flex;}
+.md-login{background:var(--sf);border-radius:20px;padding:28px 24px;width:100%;max-width:360px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+.login-escudo{margin:0 auto 16px;}
+.login-title{font-size:20px;font-weight:800;color:var(--tx);margin-bottom:4px;}
+.login-sub{font-size:12px;color:var(--tx3);margin-bottom:24px;}
+.pin-wrap{display:flex;justify-content:center;gap:10px;margin-bottom:20px;}
+.pin-dot{width:14px;height:14px;border-radius:50%;background:var(--bd2);transition:all .2s;}
+.pin-dot.filled{background:var(--tx);}
+.pin-dot.error{background:var(--red);}
+.numpad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:280px;margin:0 auto;}
+.np-btn{aspect-ratio:1;border:1px solid var(--bd);border-radius:var(--r);background:var(--sf);color:var(--tx);font-size:22px;font-weight:600;cursor:pointer;transition:all .15s;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;}
+.np-btn:active{background:var(--sf3);transform:scale(.95);}
+.np-btn.del{font-size:18px;color:var(--tx2);}
+.np-btn.empty{border:none;background:none;cursor:default;}
+.login-err{font-size:12px;color:var(--red);min-height:18px;margin-top:8px;}
+.login-cancel{font-size:12px;color:var(--tx3);margin-top:14px;cursor:pointer;text-decoration:underline;}
+
+.fg{margin-bottom:12px;}
+.fg label{display:block;font-size:11px;font-weight:600;color:var(--tx2);margin-bottom:5px;}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--sf);border:1px solid var(--bd2);border-radius:var(--rs);padding:10px 12px;color:var(--tx);font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:border-color .15s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--red);}
+.fg textarea{resize:vertical;min-height:70px;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.input-big{font-size:28px !important;font-weight:800 !important;text-align:center;color:var(--red) !important;font-family:'JetBrains Mono',monospace !important;}
+.input-auto{background:var(--sf3) !important;color:var(--greend) !important;font-weight:700 !important;cursor:default !important;text-align:center;}
+
+.tabs{display:flex;gap:3px;background:var(--sf3);border-radius:var(--rs);padding:3px;margin-bottom:12px;border:1px solid var(--bd);}
+.tab{flex:1;padding:7px 4px;border-radius:6px;font-size:11px;font-weight:600;text-align:center;cursor:pointer;color:var(--tx3);transition:all .15s;border:none;background:none;font-family:'Inter',sans-serif;}
+.tab.active{background:var(--sf);color:var(--tx);box-shadow:0 1px 2px rgba(0,0,0,.08);}
+
+.sep{height:1px;background:var(--bd);margin:12px 0;}
+.dr{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd);font-size:12px;gap:8px;}
+.dr:last-child{border:none;}
+.dl{color:var(--tx3);font-weight:500;}
+.dv{font-weight:600;color:var(--tx);text-align:right;max-width:190px;word-break:break-word;}
+.empty{text-align:center;padding:28px 16px;color:var(--tx3);}
+.empty .ei{font-size:36px;margin-bottom:8px;}
+.empty p{font-size:12px;}
+.pc{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:13px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.05);}
+.pc-hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;flex-wrap:wrap;gap:6px;}
+.pnums{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
+.pnb{background:var(--sf3);border-radius:var(--rs);padding:10px;text-align:center;border:1px solid var(--bd);}
+.pnv{font-size:24px;font-weight:800;line-height:1;color:var(--tx);}
+.pnv.red{color:var(--red);}
+.pnl{font-size:9px;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;margin-top:3px;font-weight:600;}
+.stk-card{background:var(--sf3);border:1px solid var(--bd);border-radius:var(--rs);padding:12px;margin-bottom:8px;}
+.stk-val{font-size:24px;font-weight:800;color:#2563EB;}
+.stk-lbl{font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.4px;margin-top:2px;font-weight:600;}
+.galga-pill{display:inline-block;background:var(--bluebg);color:var(--blue);border:1px solid var(--bluelt);font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:4px;}
+.pub-bdb{background:#EEF2FF;color:#3730A3;border:1px solid #C7D2FE;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;display:inline-block;margin-right:3px;}
+.pub-bigmat{background:#F0FDF4;color:#166534;border:1px solid #BBF7D0;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;display:inline-block;margin-right:3px;}
+.gsr{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd);}
+.gsr:last-child{border:none;}
+.gsr-name{flex:1;font-size:12px;color:var(--tx2);font-weight:500;}
+.gsr-input{width:62px;background:var(--sf);border:1px solid var(--bd2);border-radius:6px;padding:6px 8px;color:var(--tx);font-size:13px;font-weight:700;text-align:center;font-family:'JetBrains Mono',monospace;outline:none;}
+.gsr-input:focus{border-color:var(--red);}
+.gsr-unit{font-size:10px;color:var(--tx3);width:24px;font-weight:600;}
+.toast{position:fixed;top:66px;left:50%;transform:translateX(-50%) translateY(-6px);color:#fff;padding:9px 16px;border-radius:var(--r);font-size:12px;font-weight:600;z-index:999;opacity:0;transition:all .25s;pointer-events:none;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast.ok{background:var(--greend);}
+.toast.err{background:var(--redd);}
+.toast.info{background:var(--tx);}
+.fab{position:fixed;bottom:72px;right:14px;width:52px;height:52px;border-radius:26px;background:var(--red);color:#fff;border:none;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:90;box-shadow:0 4px 14px rgba(192,57,43,.4);transition:transform .15s;}
+.fab:active{transform:scale(.92);}
+/* CFG contraseña */
+.pwd-field-wrap{position:relative;}
+.pwd-field-wrap input{padding-right:40px;}
+.pwd-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:16px;cursor:pointer;color:var(--tx3);}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:2px;}
+@media(min-width:480px){.kg{grid-template-columns:repeat(3,1fr);}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="tlogo">
+    <svg width="44" height="44" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+      <!-- Escudo con colores reales sobre fondo blanco -->
+      <path d="M130 12 C130 12 200 32 210 38 L210 135 C210 185 130 248 130 248 C130 248 50 185 50 135 L50 38 C60 32 130 12 130 12Z" fill="#fff" stroke="#1a1a1a" stroke-width="6"/>
+      <path d="M130 22 C130 22 198 40 207 46 L207 135 C207 182 130 238 130 238 C130 238 53 182 53 135 L53 46 C62 40 130 22 130 22Z" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+      <path d="M50 38 Q60 28 72 34 Q84 22 96 30 Q108 18 120 26 L130 22 L140 26 Q152 18 164 30 Q176 22 188 34 Q200 28 210 38" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+      <!-- Cintas traseras -->
+      <path d="M44 118 Q10 108 8 88 Q6 68 22 62 L52 78 Q38 88 40 102 Q42 112 50 116Z" fill="#9B2335"/>
+      <path d="M216 118 Q250 108 252 88 Q254 68 238 62 L208 78 Q222 88 220 102 Q218 112 210 116Z" fill="#9B2335"/>
+      <!-- Cinta central -->
+      <path d="M44 118 Q88 98 130 101 Q172 98 216 118 Q172 142 130 139 Q88 142 44 118Z" fill="#C0392B" stroke="#922B21" stroke-width="1.5"/>
+      <!-- Lazos -->
+      <path d="M52 185 Q30 200 18 224 Q35 212 50 218 Q52 200 52 185Z" fill="#C0392B" stroke="#922B21" stroke-width="1"/>
+      <path d="M52 185 Q40 175 38 160 L50 162 Q54 175 52 185Z" fill="#9B2335"/>
+      <path d="M208 185 Q230 200 242 224 Q225 212 210 218 Q208 200 208 185Z" fill="#C0392B" stroke="#922B21" stroke-width="1"/>
+      <path d="M208 185 Q220 175 222 160 L210 162 Q206 175 208 185Z" fill="#9B2335"/>
+      <!-- Cintas delanteras -->
+      <path d="M50 116 Q34 125 30 140 Q28 155 38 160 L52 185 Q60 160 55 140 Q53 128 50 116Z" fill="#C0392B" stroke="#922B21" stroke-width="1"/>
+      <path d="M210 116 Q226 125 230 140 Q232 155 222 160 L208 185 Q200 160 205 140 Q207 128 210 116Z" fill="#C0392B" stroke="#922B21" stroke-width="1"/>
+      <!-- Texto Cas -->
+      <text x="130" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="46" font-style="italic" font-weight="700" fill="#111">Cas</text>
+      <!-- VILAFRANQUER en la cinta -->
+      <text x="130" y="126" text-anchor="middle" font-family="Arial Narrow,Arial,sans-serif" font-size="14.5" font-weight="900" fill="#fff" letter-spacing="1.8">VILAFRANQUER</text>
+      <!-- Año -->
+      <text x="130" y="164" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#333" letter-spacing="2">· 1972 ·</text>
+    </svg>
+    <div>
+      <div style="font-size:14px;font-weight:900;color:#C0392B;letter-spacing:.3px;">CAS VILAFRANQUER</div>
+      <div style="font-size:9px;color:#C0392B;letter-spacing:.8px;text-transform:uppercase;margin-top:1px;opacity:.6;">Producció &amp; Manteniment</div>
+    </div>
+  </div>
+  <div class="tright">
+    <span class="ltime" id="liveTime">--:--:--</span>
+    <button class="lock-btn" id="lockBtn" onclick="showLoginModal()">
+      <span class="lock-icon" id="lockIcon">🔒</span>
+      <span class="lock-lbl" id="lockLabel"></span>
+    </button>
+    <div class="sdot" id="syncDot"></div>
+  </div>
+</div>
+
+<div class="content" id="mainContent">
+  <!-- DASHBOARD -->
+  <div id="panel-dash" class="panel active">
+    <div class="kg" id="kpi-dash"></div>
+    <div id="dash-alerts"></div>
+    <div class="stit">🏭 Producción de hoy</div><div id="dash-prod-hoy"></div>
+    <div class="stit">📦 Embalaje de hoy</div><div id="dash-emb-hoy"></div>
+    <div class="stit">🔧 OTs abiertas</div><div id="dash-ots"></div>
+  </div>
+  <!-- PRODUCCIÓN -->
+  <div id="panel-prod" class="panel">
+    <div class="tabs">
+      <button class="tab active" onclick="setTab('prod','hoy',this)">Hoy</button>
+      <button class="tab" onclick="setTab('prod','hist',this)">Historial</button>
+      <button class="tab" onclick="setTab('prod','res',this)">Resumen</button>
+    </div>
+    <div id="prod-hoy"><div id="prod-hoy-c"></div></div>
+    <div id="prod-hist" style="display:none"><div id="prod-hist-c"></div></div>
+    <div id="prod-res" style="display:none"><div id="prod-res-c"></div></div>
+  </div>
+  <!-- EMBALAJE -->
+  <div id="panel-emb" class="panel">
+    <div class="tabs">
+      <button class="tab active" onclick="setTab('emb','hoy',this)">Hoy</button>
+      <button class="tab" onclick="setTab('emb','hist',this)">Historial</button>
+    </div>
+    <div id="emb-hoy"><div id="emb-hoy-c"></div></div>
+    <div id="emb-hist" style="display:none"><div id="emb-hist-c"></div></div>
+  </div>
+  <!-- STOCK -->
+  <div id="panel-stk" class="panel"><div id="stk-panel-c"></div></div>
+  <!-- MANTENIMIENTO -->
+  <div id="panel-mant" class="panel">
+    <div class="tabs">
+      <button class="tab active" onclick="setTab('mant','ots',this)">OTs</button>
+      <button class="tab" onclick="setTab('mant','plan',this)">Plan PM</button>
+      <button class="tab" onclick="setTab('mant','par',this)">Paradas</button>
+    </div>
+    <div id="mant-ots"><div id="mant-ots-c"></div></div>
+    <div id="mant-plan" style="display:none"><div id="mant-plan-c"></div></div>
+    <div id="mant-par" style="display:none"><div id="mant-par-c"></div></div>
+  </div>
+  <!-- CONFIG -->
+  <div id="panel-cfg" class="panel"><div id="cfg-c"></div></div>
+</div>
+
+<nav class="bnav">
+  <button class="nb active" onclick="showPanel('dash',this)"><span class="ni">📊</span>Inicio</button>
+  <button class="nb" onclick="showPanel('prod',this)"><span class="ni">🏭</span>Prod.</button>
+  <button class="nb" onclick="showPanel('emb',this)"><span class="ni">📦</span>Embalaje</button>
+  <button class="nb" onclick="showPanel('stk',this)"><span class="ni">🗄️</span>Stock</button>
+  <button class="nb" onclick="showPanel('mant',this)"><span class="ni">🔧</span>Mant.</button>
+  <button class="nb" onclick="showPanel('cfg',this)"><span class="ni">⚙️</span>Config</button>
+</nav>
+<button class="fab" onclick="openM('modalFab')">＋</button>
+
+<!-- SVG ICONS -->
+<svg style="display:none">
+  <!-- Palet isométrico fiel a la imagen adjunta -->
+  <symbol id="ico-palet" viewBox="0 0 120 96">
+    <!-- SOMBRA -->
+    <ellipse cx="60" cy="92" rx="50" ry="4" fill="rgba(0,0,0,.12)"/>
+    <!-- PATAS / BLOQUES inferiores (3 columnas) -->
+    <!-- bloque izq -->
+    <polygon points="4,68 24,68 24,80 4,80" fill="#A0621A"/>
+    <polygon points="24,68 30,62 30,74 24,80" fill="#8A5215"/>
+    <polygon points="4,68 10,62 30,62 24,68" fill="#C07828"/>
+    <!-- bloque centro -->
+    <polygon points="45,68 65,68 65,80 45,80" fill="#A0621A"/>
+    <polygon points="65,68 71,62 71,74 65,80" fill="#8A5215"/>
+    <polygon points="45,68 51,62 71,62 65,68" fill="#C07828"/>
+    <!-- bloque der -->
+    <polygon points="86,68 106,68 106,80 86,80" fill="#A0621A"/>
+    <polygon points="106,68 112,62 112,74 106,80" fill="#8A5215"/>
+    <polygon points="86,68 92,62 112,62 106,68" fill="#C07828"/>
+    <!-- TRAVESAÑOS horizontales (3) - cara frontal -->
+    <!-- travesaño inferior -->
+    <polygon points="2,60 108,60 108,67 2,67" fill="#C07828"/>
+    <polygon points="108,60 114,54 114,61 108,67" fill="#8A5215"/>
+    <polygon points="2,60 8,54 114,54 108,60" fill="#E8A840"/>
+    <!-- travesaño medio -->
+    <polygon points="2,52 108,52 108,59 2,59" fill="#C07828"/>
+    <polygon points="108,52 114,46 114,53 108,59" fill="#8A5215"/>
+    <polygon points="2,52 8,46 114,46 108,52" fill="#E8A840"/>
+    <!-- TABLAS SUPERIORES (7 tablones isométricos) -->
+    <!-- tablón 1 -->
+    <polygon points="2,44 108,44 108,51 2,51" fill="#C8852A"/>
+    <polygon points="108,44 114,38 114,45 108,51" fill="#9A6018"/>
+    <polygon points="2,44 8,38 114,38 108,44" fill="#F0B050"/>
+    <!-- tablón 2 -->
+    <polygon points="2,35 108,35 108,42 2,42" fill="#C8852A"/>
+    <polygon points="108,35 114,29 114,36 108,42" fill="#9A6018"/>
+    <polygon points="2,35 8,29 114,29 108,35" fill="#F0B050"/>
+    <!-- tablón 3 -->
+    <polygon points="2,26 108,26 108,33 2,33" fill="#C8852A"/>
+    <polygon points="108,26 114,20 114,27 108,33" fill="#9A6018"/>
+    <polygon points="2,26 8,20 114,20 108,26" fill="#F0B050"/>
+    <!-- tablón 4 -->
+    <polygon points="2,17 108,17 108,24 2,24" fill="#C8852A"/>
+    <polygon points="108,17 114,11 114,18 108,24" fill="#9A6018"/>
+    <polygon points="2,17 8,11 114,11 108,17" fill="#F0B050"/>
+    <!-- tablón 5 (top) -->
+    <polygon points="2,8 108,8 108,15 2,15" fill="#C8852A"/>
+    <polygon points="108,8 114,2 114,9 108,15" fill="#9A6018"/>
+    <polygon points="2,8 8,2 114,2 108,8" fill="#F0B050"/>
+    <!-- Líneas de veta en los tablones superiores -->
+    <line x1="25" y1="8" x2="25" y2="51" stroke="#B8741E" stroke-width=".7" opacity=".5"/>
+    <line x1="48" y1="8" x2="48" y2="51" stroke="#B8741E" stroke-width=".7" opacity=".5"/>
+    <line x1="71" y1="8" x2="71" y2="51" stroke="#B8741E" stroke-width=".7" opacity=".5"/>
+    <line x1="94" y1="8" x2="94" y2="51" stroke="#B8741E" stroke-width=".7" opacity=".5"/>
+  </symbol>
+  <symbol id="ico-film" viewBox="0 0 80 80">
+    <ellipse cx="50" cy="40" rx="28" ry="36" fill="rgba(59,130,246,.1)" stroke="#3B82F6" stroke-width="2"/>
+    <ellipse cx="50" cy="40" rx="7" ry="36" fill="rgba(59,130,246,.07)" stroke="#3B82F6" stroke-width="1.5"/>
+    <rect x="20" y="15" width="32" height="50" rx="4" fill="rgba(59,130,246,.07)" stroke="#3B82F6" stroke-width="1.5"/>
+    <ellipse cx="36" cy="15" rx="16" ry="4" fill="rgba(59,130,246,.12)" stroke="#3B82F6" stroke-width="1.5"/>
+    <ellipse cx="50" cy="40" rx="5" ry="5" fill="#B8860B"/>
+  </symbol>
+</svg>
+
+<!-- ====== LOGIN MODAL (numpad) ====== -->
+<div class="mo-login" id="modalLogin">
+  <div class="md-login">
+    <div class="login-escudo">
+      <svg width="90" height="90" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+        <path d="M130 12 C130 12 200 32 210 38 L210 135 C210 185 130 248 130 248 C130 248 50 185 50 135 L50 38 C60 32 130 12 130 12Z" fill="#fff" stroke="#1a1a1a" stroke-width="6"/>
+        <path d="M130 22 C130 22 198 40 207 46 L207 135 C207 182 130 238 130 238 C130 238 53 182 53 135 L53 46 C62 40 130 22 130 22Z" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+        <path d="M50 38 Q60 28 72 34 Q84 22 96 30 Q108 18 120 26 L130 22 L140 26 Q152 18 164 30 Q176 22 188 34 Q200 28 210 38" fill="none" stroke="#1a1a1a" stroke-width="4.5"/>
+        <path d="M44 118 Q10 108 8 88 Q6 68 22 62 L52 78 Q38 88 40 102 Q42 112 50 116Z" fill="#9B2335" stroke="#7B1C28" stroke-width="1"/>
+        <path d="M216 118 Q250 108 252 88 Q254 68 238 62 L208 78 Q222 88 220 102 Q218 112 210 116Z" fill="#9B2335" stroke="#7B1C28" stroke-width="1"/>
+        <path d="M44 118 Q88 98 130 101 Q172 98 216 118 Q172 142 130 139 Q88 142 44 118Z" fill="#C0392B" stroke="#922B21" stroke-width="2"/>
+        <path d="M52 185 Q30 200 18 224 Q35 212 50 218 Q52 200 52 185Z" fill="#C0392B" stroke="#922B21" stroke-width="1.5"/>
+        <path d="M52 185 Q40 175 38 160 L50 162 Q54 175 52 185Z" fill="#9B2335" stroke="#7B1C28" stroke-width="1"/>
+        <path d="M208 185 Q230 200 242 224 Q225 212 210 218 Q208 200 208 185Z" fill="#C0392B" stroke="#922B21" stroke-width="1.5"/>
+        <path d="M208 185 Q220 175 222 160 L210 162 Q206 175 208 185Z" fill="#9B2335" stroke="#7B1C28" stroke-width="1"/>
+        <path d="M50 116 Q34 125 30 140 Q28 155 38 160 L52 185 Q60 160 55 140 Q53 128 50 116Z" fill="#C0392B" stroke="#922B21" stroke-width="1.5"/>
+        <path d="M210 116 Q226 125 230 140 Q232 155 222 160 L208 185 Q200 160 205 140 Q207 128 210 116Z" fill="#C0392B" stroke="#922B21" stroke-width="1.5"/>
+        <text x="130" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="46" font-style="italic" font-weight="700" fill="#111">Cas</text>
+        <text x="130" y="126" text-anchor="middle" font-family="Arial Narrow,Arial,sans-serif" font-size="14.5" font-weight="900" fill="#fff" letter-spacing="1.8">VILAFRANQUER</text>
+        <text x="130" y="165" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#333" letter-spacing="2">· 1972 ·</text>
+      </svg>
+    </div>
+    <div class="login-title" id="loginTitle">Acceso de edición</div>
+    <div class="login-sub" id="loginSub">Introduce la contraseña de 4 dígitos</div>
+    <div class="pin-wrap" id="pinDots">
+      <div class="pin-dot" id="pd0"></div>
+      <div class="pin-dot" id="pd1"></div>
+      <div class="pin-dot" id="pd2"></div>
+      <div class="pin-dot" id="pd3"></div>
+    </div>
+    <div class="numpad" id="numpad">
+      <button class="np-btn" onclick="npPress('1')">1</button>
+      <button class="np-btn" onclick="npPress('2')">2</button>
+      <button class="np-btn" onclick="npPress('3')">3</button>
+      <button class="np-btn" onclick="npPress('4')">4</button>
+      <button class="np-btn" onclick="npPress('5')">5</button>
+      <button class="np-btn" onclick="npPress('6')">6</button>
+      <button class="np-btn" onclick="npPress('7')">7</button>
+      <button class="np-btn" onclick="npPress('8')">8</button>
+      <button class="np-btn" onclick="npPress('9')">9</button>
+      <div class="np-btn empty"></div>
+      <button class="np-btn" onclick="npPress('0')">0</button>
+      <button class="np-btn del" onclick="npDel()">⌫</button>
+    </div>
+    <div class="login-err" id="loginErr"></div>
+    <div class="login-cancel" id="loginCancel" onclick="closeLoginModal()">Cancelar</div>
+  </div>
+</div>
+
+<!-- FAB -->
+<div class="mo" id="modalFab">
+  <div class="md">
+    <div class="md-handle"></div>
+    <div class="md-title">Nuevo registro</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button class="btn btn-primary btn-fw" onclick="requirePin(()=>{closeM('modalFab');openM('modalProd')})">🏭 Producción del turno</button>
+      <button class="btn btn-outline btn-fw" onclick="requirePin(()=>{closeM('modalFab');openM('modalEmb')})">📦 Consumo de embalaje</button>
+      <button class="btn btn-outline btn-fw" onclick="requirePin(()=>{closeM('modalFab');openStockModal()})">🗄️ Actualizar stock</button>
+      <button class="btn btn-outline btn-fw" onclick="requirePin(()=>{closeM('modalFab');openM('modalOT')})">🔧 Nueva OT</button>
+      <button class="btn btn-outline btn-fw" onclick="requirePin(()=>{closeM('modalFab');openM('modalParada')})">⏸️ Registrar parada</button>
+    </div>
+    <div style="margin-top:10px;"><button class="btn btn-outline btn-fw" onclick="closeM('modalFab')">Cancelar</button></div>
+  </div>
+</div>
+
+<!-- PRODUCCIÓN -->
+<div class="mo" id="modalProd">
+  <div class="md">
+    <div class="md-handle"></div>
+    <div class="md-title" id="prodMT">🏭 Registrar producción</div>
+    <input type="hidden" id="pr-eid">
+    <div class="fr">
+      <div class="fg"><label>Fecha</label><input id="pr-fecha" type="date"></div>
+      <div class="fg"><label>Turno</label><select id="pr-turno"><option>Mañana</option><option>Tarde</option></select></div>
+    </div>
+    <div class="fg"><label>Máquina</label>
+      <select id="pr-maq"><option value="cv05">M1 (CV05)</option><option value="cv2080">M2 (CV2080)</option></select>
+    </div>
+    <div class="fg"><label>Género ensacado</label>
+      <select id="pr-gen">
+        <option>PICADIS 0</option><option>PICADIS 2</option><option>GRAVA 00 DE MOLINO</option>
+        <option>GRAVA 0 DE CORTE</option><option>GRAVA 1</option><option>GRAVA 2</option>
+        <option>GRAVA 0 y 2 CORTE</option><option>GRAVA 00 y 2 MOLINO</option>
+        <option>CERO Y PICADIS</option><option>ARENA</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label>🪵 Palets producidos <span style="color:var(--tx3);font-size:10px;font-weight:400;">(1 palet = 54 sacos)</span></label>
+      <input id="pr-palets" class="input-big" type="number" placeholder="0" min="0" oninput="calcSacos()">
+    </div>
+    <div class="fg"><label>👜 Sacos (automático)</label><input id="pr-sacos" class="input-auto" type="text" placeholder="—" readonly></div>
+    <div class="fr">
+      <div class="fg"><label>Horas producción</label><input id="pr-hp" type="number" placeholder="8" step="0.5" min="0"></div>
+      <div class="fg"><label>Horas parada</label><input id="pr-hpar" type="number" placeholder="0" step="0.5" min="0"></div>
+    </div>
+    <div class="fg"><label>Publicidad del saco</label>
+      <select id="pr-pub"><option value="">Sin publicidad</option><option value="BdB">BdB</option><option value="BigMat">BigMat</option><option value="Ambas">BdB + BigMat</option></select>
+    </div>
+    <div class="fg"><label>Operario</label><input id="pr-op" type="text" placeholder="Nombre..."></div>
+    <div class="fg"><label>Observaciones</label><input id="pr-obs" type="text" placeholder="Incidencias, notas..."></div>
+    <div class="md-actions">
+      <button class="btn btn-outline btn-fw" onclick="closeM('modalProd')">Cancelar</button>
+      <button class="btn btn-primary btn-fw" onclick="saveProd()">💾 Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- EMBALAJE -->
+<div class="mo" id="modalEmb">
+  <div class="md">
+    <div class="md-handle"></div>
+    <div class="md-title" id="embMT">📦 Consumo de embalaje</div>
+    <input type="hidden" id="emb-eid">
+    <div class="fr">
+      <div class="fg"><label>Fecha</label><input id="emb-fecha" type="date"></div>
+      <div class="fg"><label>Turno</label><select id="emb-turno"><option>Mañana</option><option>Tarde</option></select></div>
+    </div>
+    <div class="fg"><label>Máquina</label>
+      <select id="emb-maq"><option value="cv05">M1 (CV05)</option><option value="cv2080">M2 (CV2080)</option><option value="tosa95">Flejadora Tosa95</option><option value="ambas">Ambas ensacadoras</option></select>
+    </div>
+    <div class="sep"></div>
+    <div class="md-sect">🎞️ Plástico transparente</div>
+    <div class="fr">
+      <div class="fg"><label>Rollos consumidos</label><input id="emb-pl" type="number" placeholder="0" min="0"></div>
+      <div class="fg"><label>Referencia</label><input id="emb-pref" type="text" placeholder="Ref."></div>
+    </div>
+    <div class="sep"></div>
+    <div class="md-sect">🎞️ Film estirable</div>
+    <div class="fr">
+      <div class="fg"><label>Rollos consumidos</label><input id="emb-fi" type="number" placeholder="0" min="0"></div>
+      <div class="fg"><label>Referencia</label><input id="emb-fref" type="text" placeholder="Ref."></div>
+    </div>
+    <div class="fg"><label>Observaciones</label><input id="emb-obs" type="text" placeholder="Notas..."></div>
+    <div class="md-actions">
+      <button class="btn btn-outline btn-fw" onclick="closeM('modalEmb')">Cancelar</button>
+      <button class="btn btn-primary btn-fw" onclick="saveEmb()">💾 Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- STOCK -->
+<div class="mo" id="modalStkEdit">
+  <div class="md">
+    <div class="md-handle"></div>
+    <div class="md-title">🗄️ Editar stock</div>
+    <div class="tabs">
+      <button class="tab active" id="stk-tab-emb" onclick="switchStkTab('emb',this)">Embalaje</button>
+      <button class="tab" id="stk-tab-pal" onclick="switchStkTab('pal',this)">Palets género</button>
+    </div>
+    <div id="stk-emb-tab">
+      <div class="md-sect">🎞️ Plástico transparente</div>
+      <div class="fr">
+        <div class="fg"><label>Cantidad</label><input id="stk-pl" type="number" min="0" placeholder="0"></div>
+        <div class="fg"><label>Galga (µm)</label><input id="stk-pgalga" type="number" min="0" placeholder="23"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Anchura (mm)</label><input id="stk-pancho" type="number" min="0" placeholder="500"></div>
+        <div class="fg"><label>Proveedor</label><input id="stk-pprov" type="text" placeholder="Proveedor..."></div>
+      </div>
+      <div class="sep"></div>
+      <div class="md-sect">🎞️ Film estirable</div>
+      <div class="fr">
+        <div class="fg"><label>Cantidad</label><input id="stk-fi" type="number" min="0" placeholder="0"></div>
+        <div class="fg"><label>Galga (µm)</label><input id="stk-fgalga" type="number" min="0" placeholder="17"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Anchura (mm)</label><input id="stk-fancho" type="number" min="0" placeholder="500"></div>
+        <div class="fg"><label>Proveedor</label><input id="stk-fprov" type="text" placeholder="Proveedor..."></div>
+      </div>
+      <div class="md-actions">
+        <button class="btn btn-outline btn-fw" onclick="closeM('modalStkEdit')">Cancelar</button>
+        <button class="btn btn-primary btn-fw" onclick="saveStockEmb()">💾 Guardar</button>
+      </div>
+    </div>
+    <div id="stk-pal-tab" style="display:none">
+      <div class="md-sect">🪵 Palets por género en almacén</div>
+      <div id="stk-gen-inputs"></div>
+      <div class="md-actions">
+        <button class="btn btn-outline btn-fw" onclick="closeM('modalStkEdit')">Cancelar</button>
+        <button class="btn btn-primary btn-fw" onclick="saveStockPalets()">💾 Guardar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OT -->
+<div class="mo" id="modalOT">
+  <div class="md">
+    <div class="md-handle"></div>
+    <div class="md-title" id="otMT">🔧 Nueva orden de trabajo</div>
+    <input type="hidden" id="ot-eid">
+    <div class="fg"><label>Máquina</label>
+      <select id="ot-maq"><option value="cv05">M1 (CV05)</option><option value="cv2080">M2 (CV2080)</option><option value="tosa95">Flejadora Tosa95</option><option value="general">General planta</option></select>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>Tipo</label><select id="ot-tipo"><option>Correctivo</option><option>Preventivo</option><option>Predictivo</option><option>Mejora</option></select></div>
+      <div class="fg"><label>Prioridad</label><select id="ot-prio"><option>Alta</option><option>Media</option><option>Baja</option></select></div>
+    </div>
+    <div class="fg"><label>Descripción</label><textarea id="ot-desc" placeholder="Describe la avería o trabajo..."></textarea></div>
+    <div class="fr">
+      <div class="fg"><label>Técnico</label><input id="ot-tec" type="text" placeholder="Nombre"></div>
+      <div class="fg"><label>Tiempo est. (h)</label><input id="ot-t" type="number" placeholder="1" step="0.5" min="0"></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>Fecha</label><input id="ot-fecha" type="date"></div>
+      <div class="fg"><label>Estado</label><select id="ot-est"><option>Abierta</option><option>En progreso</option><option>Espera repuesto</option><option>Cerrada</option></select></div>
+    </div>
+    <div class="fg"><label>Observaciones</label><input id="ot-obs" type="text" placeholder="Notas..."></div>
+    <div class="md-actions">
+      <button class="btn btn-outline btn-fw" onclick="closeM('modalOT')">Cancelar</button>
+      <button class="btn btn-primary btn-fw" onclick="saveOT()">💾 Guardar OT</button>
+    </div>
+  </div>
+</div>
+
+<!-- PARADA -->
+<div class="mo" id="modalParada">
+  <div class="md">
+    <div class="md-handle"></div>
+    <div class="md-title" id="parMT">⏸️ Registrar parada</div>
+    <input type="hidden" id="par-eid">
+    <div class="fg"><label>Máquina</label>
+      <select id="par-maq"><option value="cv05">M1 (CV05)</option><option value="cv2080">M2 (CV2080)</option><option value="tosa95">Flejadora Tosa95</option><option value="general">General planta</option></select>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>Tipo</label><select id="par-tipo"><option>Mecánica</option><option>Eléctrica</option><option>Proceso</option><option>Programada</option><option>Falta material</option><option>Calidad</option><option>Otro</option></select></div>
+      <div class="fg"><label>Turno</label><select id="par-turno"><option>Mañana</option><option>Tarde</option></select></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>Inicio</label><input id="par-ini" type="datetime-local"></div>
+      <div class="fg"><label>Fin</label><input id="par-fin" type="datetime-local"></div>
+    </div>
+    <div class="fg"><label>Descripción</label><textarea id="par-desc" placeholder="¿Qué ocurrió?"></textarea></div>
+    <div class="fg"><label>Acciones tomadas</label><input id="par-acc" type="text" placeholder="Cómo se resolvió..."></div>
+    <div class="md-actions">
+      <button class="btn btn-outline btn-fw" onclick="closeM('modalParada')">Cancelar</button>
+      <button class="btn btn-danger btn-fw" onclick="saveParada()">⏸️ Registrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- PM -->
+<div class="mo" id="modalPM">
+  <div class="md">
+    <div class="md-handle"></div>
+    <div class="md-title" id="pmMT">🗓️ Tarea preventivo</div>
+    <input type="hidden" id="pm-eid">
+    <div class="fg"><label>Máquina</label>
+      <select id="pm-maq"><option value="cv05">M1 (CV05)</option><option value="cv2080">M2 (CV2080)</option><option value="tosa95">Flejadora Tosa95</option><option value="general">General planta</option></select>
+    </div>
+    <div class="fg"><label>Descripción</label><textarea id="pm-desc" placeholder="Ej: Lubricación cintas..."></textarea></div>
+    <div class="fr">
+      <div class="fg"><label>Frecuencia (días)</label><input id="pm-freq" type="number" placeholder="30" min="1"></div>
+      <div class="fg"><label>Próxima fecha</label><input id="pm-fecha" type="date"></div>
+    </div>
+    <div class="fr">
+      <div class="fg"><label>Tiempo est. (h)</label><input id="pm-t" type="number" placeholder="1" step="0.5"></div>
+      <div class="fg"><label>Técnico</label><input id="pm-tec" type="text" placeholder="Nombre"></div>
+    </div>
+    <div class="md-actions">
+      <button class="btn btn-outline btn-fw" onclick="closeM('modalPM')">Cancelar</button>
+      <button class="btn btn-primary btn-fw" onclick="savePM()">💾 Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL -->
+<div class="mo" id="modalDet">
+  <div class="md">
+    <div class="md-handle"></div>
+    <div class="md-title" id="detT"></div>
+    <div id="detB"></div>
+    <div class="md-actions" id="detA"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SPP=54;
+const GEN=['PICADIS 0','PICADIS 2','GRAVA 00 DE MOLINO','GRAVA 0 DE CORTE','GRAVA 1','GRAVA 2','GRAVA 0 y 2 CORTE','GRAVA 00 y 2 MOLINO','CERO Y PICADIS','ARENA'];
+const MAQ={cv2080:{n:'M2 (CV2080)',c:'M2'},cv05:{n:'M1 (CV05)',c:'M1'},general:{n:'General planta',c:'PLANTA'},ambas:{n:'Ambas',c:'AMBAS'},tosa95:{n:'Flejadora Tosa95',c:'TOSA95'}};
+const TODAY=new Date().toISOString().split('T')[0];
+const NOWDT=new Date().toISOString().slice(0,16);
+
+let DB={prod:[],emb:[],ots:[],paradas:[],pm:[],stock:{pl:0,pgalga:'',pancho:'',pprov:'',fi:0,fgalga:'',fancho:'',fprov:'',paletGen:{}},cfg:{pwd:'1972'},meta:{otN:1,parN:1}};
+let unlocked=false,lockTimer=null;
+let pinBuffer='',loginCallback=null,loginMode='unlock';
+
+// ---- STORAGE ----
+async function loadDB(){
+  try{const r=await window.storage.get('cvq-v7');if(r&&r.value)DB=JSON.parse(r.value);else{seed();await saveDB();}}
+  catch(e){seed();await saveDB();}
+  if(!DB.stock.paletGen)DB.stock.paletGen={};
+  if(!DB.cfg)DB.cfg={pwd:'1972'};
+  init();
+}
+async function saveDB(){
+  setSv(true);try{await window.storage.set('cvq-v7',JSON.stringify(DB));}catch(e){}setSv(false);
+}
+function setSv(v){const d=document.getElementById('syncDot');if(d)d.className='sdot'+(v?' sv':'');}
+
+// ---- SEED ----
+function seed(){
+  const ad=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x.toISOString().split('T')[0];};
+  DB.cfg={pwd:'1972'};
+  DB.prod=[
+    {id:'p1',fecha:TODAY,turno:'Mañana',maq:'cv2080',gen:'GRAVA 1',palets:8,sacos:432,hp:7,hpar:1,pub:'BdB',op:'Joan',obs:''},
+    {id:'p2',fecha:TODAY,turno:'Tarde',maq:'cv05',gen:'PICADIS 0',palets:7,sacos:378,hp:7.5,hpar:.5,pub:'BigMat',op:'Pere',obs:'Parada correa 30min'},
+    {id:'p3',fecha:ad(TODAY,-1),turno:'Mañana',maq:'cv2080',gen:'ARENA',palets:10,sacos:540,hp:8,hpar:0,pub:'',op:'Joan',obs:''},
+  ];
+  DB.emb=[
+    {id:'e1',fecha:TODAY,turno:'Mañana',maq:'cv2080',pl:12,pref:'60×90cm',fi:3,fref:'Estándar',obs:''},
+    {id:'e2',fecha:TODAY,turno:'Tarde',maq:'cv05',pl:10,pref:'60×90cm',fi:2,fref:'Estándar',obs:''},
+  ];
+  DB.stock={pl:48,pgalga:'23',pancho:'500',pprov:'Plastipack S.L.',fi:12,fgalga:'17',fancho:'500',fprov:'FilmPro',
+    paletGen:{'PICADIS 0':20,'GRAVA 1':30,'GRAVA 2':25,'ARENA':10}};
+  DB.ots=[
+    {id:'o1',num:'OT-0001',maq:'cv2080',tipo:'Correctivo',prio:'Alta',desc:'Rotura cinta transportadora derecha',tec:'Toni',t:3,fecha:TODAY,est:'En progreso',obs:''},
+    {id:'o2',num:'OT-0002',maq:'cv05',tipo:'Preventivo',prio:'Media',desc:'Lubricación rodamientos',tec:'Joan',t:2,fecha:ad(TODAY,-2),est:'Cerrada',obs:'OK'},
+    {id:'o3',num:'OT-0003',maq:'cv2080',tipo:'Correctivo',prio:'Alta',desc:'Fallo sensor de llenado',tec:'Toni',t:1,fecha:ad(TODAY,-1),est:'Abierta',obs:''},
+  ];
+  DB.paradas=[
+    {id:'pa1',num:'PAR-001',maq:'cv05',tipo:'Mecánica',turno:'Tarde',ini:ad(TODAY,-1)+'T14:30',fin:ad(TODAY,-1)+'T16:30',desc:'Rotura correa transmisión',acc:'Cambio correa',dur:120},
+    {id:'pa2',num:'PAR-002',maq:'cv2080',tipo:'Eléctrica',turno:'Mañana',ini:TODAY+'T09:00',fin:null,desc:'Fallo variador velocidad',acc:'Pendiente técnico',dur:null},
+  ];
+  DB.pm=[
+    {id:'pm1',maq:'cv2080',desc:'Lubricación general cintas',freq:15,fecha:ad(TODAY,3),t:2,tec:'Toni'},
+    {id:'pm2',maq:'cv05',desc:'Cambio filtros neumáticos',freq:30,fecha:ad(TODAY,8),t:1.5,tec:'Joan'},
+    {id:'pm3',maq:'cv2080',desc:'Revisión tensión cadenas',freq:30,fecha:ad(TODAY,-2),t:2,tec:'Toni'},
+  ];
+  DB.meta={otN:4,parN:3};
+}
+
+// ---- UTILS ----
+// Helper para botones de acción dentro de items
+function actBtn(label, color, fn) {
+  return `<button class="btn btn-ghost btn-sm" style="${color?'color:'+color+';':''}" 
+    onclick="event.stopPropagation();event.preventDefault();${fn};return false;">${label}</button>`;
+}
+function pad(n,l=4){return String(n).padStart(l,'0');}
+function fd(s){if(!s)return'—';const p=s.split('T')[0].split('-');return`${p[2]}/${p[1]}/${p[0]}`;}
+function fdt(s){if(!s)return'—';const dt=new Date(s);return dt.toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit'})+' '+dt.toTimeString().slice(0,5);}
+function du(s){if(!s)return 999;return Math.round((new Date(s.split('T')[0])-new Date(TODAY))/86400000);}
+function mc(id){return MAQ[id]?MAQ[id].c:id;}
+function mn(id){return MAQ[id]?MAQ[id].n:id;}
+function ad2(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x.toISOString().split('T')[0];}
+function ncol(v){return v<5?'red':v<15?'amber':'blue';}
+function palIco(w=28,h=22){return`<svg width="${w}" height="${h}" viewBox="0 0 120 96" style="vertical-align:middle;display:inline-block"><use href="#ico-palet"/></svg>`;}
+function filmIco(s=18){return`<svg width="${s}" height="${s}" viewBox="0 0 80 80" style="vertical-align:middle;display:inline-block"><use href="#ico-film"/></svg>`;}
+function prioBdg(p){if(p==='Alta')return'<span class="bdg b-red">⬆ Alta</span>';if(p==='Media')return'<span class="bdg b-amber">➡ Media</span>';return'<span class="bdg b-gray">⬇ Baja</span>';}
+function estBdg(s){const m={Abierta:'b-red','En progreso':'b-blue','Espera repuesto':'b-amber',Cerrada:'b-green'};return`<span class="bdg ${m[s]||'b-gray'}">${s}</span>`;}
+function pubBdg(p){if(!p)return'';if(p==='BdB')return'<span class="pub-bdb">BdB</span>';if(p==='BigMat')return'<span class="pub-bigmat">BigMat</span>';return'<span class="pub-bdb">BdB</span><span class="pub-bigmat">BigMat</span>';}
+function toast(msg,type='info'){const t=document.getElementById('toast');t.textContent=msg;t.className='toast '+type;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+function calcSacos(){const p=+document.getElementById('pr-palets').value||0;document.getElementById('pr-sacos').value=p?`${p*SPP} sacos`:'';};
+
+// ---- LOCK / LOGIN ----
+function updateLockUI(){
+  const btn=document.getElementById('lockBtn');
+  const icon=document.getElementById('lockIcon');
+  const lbl=document.getElementById('lockLabel');
+  if(!btn)return;
+  if(unlocked){btn.className='lock-btn open';icon.textContent='🔓';lbl.textContent='Abierto';}
+  else{btn.className='lock-btn';icon.textContent='🔒';lbl.textContent='';}
+}
+
+// PIN NUMPAD
+function showLoginModal(cb){
+  // Si ya está desbloqueado y se pulsa el candado → bloquear
+  if(unlocked && !cb){
+    unlocked=false;clearTimeout(lockTimer);updateLockUI();toast('🔒 Sesión bloqueada','info');return;
+  }
+  pinBuffer='';
+  loginCallback = cb || null;
+  document.getElementById('loginTitle').textContent='Acceso de edición';
+  document.getElementById('loginSub').textContent='Introduce tu contraseña';
+  document.getElementById('loginErr').textContent='';
+  updatePinDots();
+  const modal=document.getElementById('modalLogin');
+  modal.style.display='flex';
+  modal.classList.add('open');
+  document.getElementById('loginCancel').style.display='block';
+}
+
+function closeLoginModal(){
+  document.getElementById('modalLogin').classList.remove('open');
+  document.getElementById('modalLogin').style.display='none';
+  pinBuffer='';
+  loginCallback=null;
+}
+
+function updatePinDots(){
+  const len=DB.cfg.pwd.length;
+  const wrap=document.getElementById('pinDots');
+  wrap.innerHTML='';
+  for(let i=0;i<len;i++){
+    const d=document.createElement('div');
+    d.className='pin-dot'+(i<pinBuffer.length?' filled':'');
+    d.id='pd'+i;
+    wrap.appendChild(d);
+  }
+}
+
+function npPress(n){
+  const maxLen=DB.cfg.pwd.length;
+  if(pinBuffer.length>=maxLen)return;
+  pinBuffer+=n;
+  updatePinDots();
+  if(pinBuffer.length===maxLen){
+    setTimeout(()=>checkPin(),120);
+  }
+}
+function npDel(){
+  pinBuffer=pinBuffer.slice(0,-1);
+  updatePinDots();
+  document.getElementById('loginErr').textContent='';
+}
+
+function checkPin(){
+  if(pinBuffer===DB.cfg.pwd){
+    unlocked=true;clearTimeout(lockTimer);
+    lockTimer=setTimeout(()=>{unlocked=false;updateLockUI();toast('🔒 Sesión bloqueada','info');},15*60*1000);
+    updateLockUI();
+    closeLoginModal();
+    toast('🔓 Sesión desbloqueada (15 min)','ok');
+    if(loginCallback){const cb=loginCallback;loginCallback=null;cb();}
+  }else{
+    // Shake dots
+    document.querySelectorAll('.pin-dot').forEach(d=>{d.classList.add('error');d.classList.remove('filled');});
+    document.getElementById('loginErr').textContent='Contraseña incorrecta';
+    setTimeout(()=>{pinBuffer='';updatePinDots();document.getElementById('loginErr').textContent='';},900);
+  }
+}
+
+function requirePin(cb){
+  if(typeof cb !== 'function') return;
+  if(unlocked){
+    try{ cb(); } catch(e){ console.error('requirePin cb error:',e); }
+    return;
+  }
+  loginCallback = cb;
+  showLoginModal(cb);
+}
+
+// ---- INIT ----
+function init(){
+  document.getElementById('pr-fecha').value=TODAY;
+  document.getElementById('emb-fecha').value=TODAY;
+  document.getElementById('ot-fecha').value=TODAY;
+  document.getElementById('par-ini').value=NOWDT;
+  document.getElementById('pr-hp').value=8;
+  setInterval(()=>{document.getElementById('liveTime').textContent=new Date().toTimeString().slice(0,8);},1000);
+  updateLockUI();renderAll();
+}
+function renderAll(){
+  renderDash();renderProdHoy();renderProdHist();renderProdRes();
+  renderEmbHoy();renderEmbHist();renderStkPanel();
+  renderOTs();renderPM();renderParadas();renderCfg();
+}
+
+// ---- DASHBOARD ----
+function renderDash(){
+  const hoy=DB.prod.filter(p=>p.fecha===TODAY);
+  const totPal=hoy.reduce((a,p)=>a+(+p.palets||0),0);
+  const totSac=hoy.reduce((a,p)=>a+(+p.sacos||0),0);
+  const otAb=DB.ots.filter(o=>o.est!=='Cerrada').length;
+  const parAct=DB.paradas.filter(p=>!p.fin).length;
+  const pmUrg=DB.pm.filter(p=>du(p.fecha)<=5).length;
+  const plHoy=DB.emb.filter(e=>e.fecha===TODAY).reduce((a,e)=>a+(+e.pl||0),0);
+  document.getElementById('kpi-dash').innerHTML=`
+    <div class="kpi"><div class="kpi-ic red">🪵</div><div class="kv">${totPal}</div><div class="kl">Palets hoy</div><div class="ks">${totSac.toLocaleString()} sacos</div></div>
+    <div class="kpi"><div class="kpi-ic ${otAb?'red':'green'}">🔧</div><div class="kv">${otAb}</div><div class="kl">OTs abiertas</div></div>
+    <div class="kpi"><div class="kpi-ic ${parAct?'red':'green'}">⏸️</div><div class="kv">${parAct}</div><div class="kl">Paradas activas</div></div>
+    <div class="kpi"><div class="kpi-ic ${pmUrg?'amber':'green'}">📋</div><div class="kv">${pmUrg}</div><div class="kl">PM urgentes</div></div>
+    <div class="kpi"><div class="kpi-ic blue">🎞️</div><div class="kv">${plHoy}</div><div class="kl">Plástico hoy</div></div>
+    <div class="kpi"><div class="kpi-ic blue">📦</div><div class="kv">${DB.stock.pl||0}</div><div class="kl">Stock plástico</div>${DB.stock.pgalga?`<div class="ks">${DB.stock.pgalga} µm</div>`:''}</div>
+  `;
+  let al='';
+  DB.paradas.filter(p=>!p.fin).forEach(p=>{
+    const m=Math.round((Date.now()-new Date(p.ini))/60000);
+    al+=`<div class="al al-red"><span class="al-ico">🚨</span><div><strong>${mc(p.maq)} — PARADA ACTIVA</strong><br>${p.tipo} · ${Math.floor(m/60)}h ${m%60}m — ${p.desc}</div></div>`;
+  });
+  DB.pm.filter(p=>du(p.fecha)<0).forEach(p=>{al+=`<div class="al al-red"><span class="al-ico">⚠️</span><div><strong>PM vencido — ${mc(p.maq)}</strong><br>${p.desc} · venció ${fd(p.fecha)}</div></div>`;});
+  DB.pm.filter(p=>{const d=du(p.fecha);return d>=0&&d<=5;}).forEach(p=>{al+=`<div class="al al-amber"><span class="al-ico">⏰</span><div><strong>PM en ${du(p.fecha)} días — ${mc(p.maq)}</strong><br>${p.desc}</div></div>`;});
+  DB.ots.filter(o=>o.prio==='Alta'&&o.est!=='Cerrada').forEach(o=>{al+=`<div class="al al-amber"><span class="al-ico">🔧</span><div><strong>${o.num} — Prioridad Alta</strong><br>${mc(o.maq)}: ${o.desc}</div></div>`;});
+  if(!al)al='<div class="al al-green"><span class="al-ico">✅</span><div>Sin alertas activas. Operación normal.</div></div>';
+  document.getElementById('dash-alerts').innerHTML=al;
+  let ph='<div class="il">';
+  if(!hoy.length)ph=`<div class="empty"><div class="ei">🏭</div><p>Sin producción hoy. <a href="#" onclick="requirePin(()=>openM('modalProd'))" style="color:var(--red)">Registrar ahora</a></p></div>`;
+  hoy.forEach(p=>{ph+=`<div class="it" onclick="showProdDet('${p.id}')"><div class="it-ic red">🪵</div><div class="ib"><div class="itit">${mc(p.maq)} · ${p.turno} ${pubBdg(p.pub)}</div><div class="isub">${p.gen} · <strong style="color:var(--red)">${p.palets} pal</strong> · ${Number(p.sacos).toLocaleString()} sacos</div></div><div class="ir"><span class="bdg b-gray">${p.hp}h</span></div></div>`;});
+  ph+='</div>';
+  document.getElementById('dash-prod-hoy').innerHTML=ph;
+  const eH=DB.emb.filter(e=>e.fecha===TODAY);
+  const tPl=eH.reduce((a,e)=>a+(+e.pl||0),0),tFi=eH.reduce((a,e)=>a+(+e.fi||0),0);
+  document.getElementById('dash-emb-hoy').innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <div class="stk-card"><div style="font-size:13px;margin-bottom:3px;">🎞️</div><div style="font-size:11px;font-weight:600;color:var(--tx2);margin-bottom:3px;">Plástico</div><div class="stk-val">${tPl}</div><div class="stk-lbl">rollos hoy</div>${DB.stock.pgalga?`<div class="galga-pill">${DB.stock.pgalga} µm</div>`:''}</div>
+    <div class="stk-card"><div style="font-size:13px;margin-bottom:3px;">🎞️</div><div style="font-size:11px;font-weight:600;color:var(--tx2);margin-bottom:3px;">Film estirable</div><div class="stk-val">${tFi}</div><div class="stk-lbl">rollos hoy</div>${DB.stock.fgalga?`<div class="galga-pill">${DB.stock.fgalga} µm</div>`:''}</div>
+  </div>`;
+  const otsA=DB.ots.filter(o=>o.est!=='Cerrada');
+  let ot='<div class="il">';
+  if(!otsA.length)ot='<div class="empty"><div class="ei">✅</div><p>Sin OTs abiertas.</p></div>';
+  otsA.forEach(o=>{ot+=`<div class="it" onclick="showOTDet('${o.id}')"><div class="it-ic ${o.tipo==='Correctivo'?'red':'blue'}">${o.tipo==='Correctivo'?'🔴':'🔵'}</div><div class="ib"><div class="itit">${o.num} · ${mc(o.maq)}</div><div class="isub">${o.desc.slice(0,55)}${o.desc.length>55?'...':''}</div></div><div class="ir">${prioBdg(o.prio)}${estBdg(o.est)}</div></div>`;});
+  ot+='</div>';
+  document.getElementById('dash-ots').innerHTML=ot;
+}
+
+// ---- PRODUCCIÓN ----
+function renderProdHoy(){
+  const hoy=DB.prod.filter(p=>p.fecha===TODAY);
+  let html=`<button class="btn btn-primary btn-fw" style="margin-bottom:12px;" onclick="requirePin(()=>openM('modalProd'))">＋ Registrar producción</button>`;
+  if(!hoy.length){html+='<div class="empty"><div class="ei">📋</div><p>Sin registros hoy.</p></div>';}
+  else{['cv2080','cv05'].forEach(mid=>{
+    const rows=hoy.filter(p=>p.maq===mid);if(!rows.length)return;
+    const tP=rows.reduce((a,p)=>a+(+p.palets||0),0);
+    html+=`<div style="display:flex;align-items:center;justify-content:space-between;margin:10px 0 6px;"><span style="font-size:11px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.5px;">${mn(mid)}</span><span class="bdg b-red">${palIco(12,9)} ${tP} pal · ${(tP*SPP).toLocaleString()} sacos</span></div>`;
+    rows.forEach(p=>{
+      html+=`<div class="pc"><div class="pc-hd"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span class="bdg b-gray">${p.turno}</span><span style="font-size:12px;font-weight:700;">${p.gen}</span>${pubBdg(p.pub)}</div>
+        <div style="display:flex;gap:4px;">
+              <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();requirePin(()=>editProd('${p.id}'))">✏️</button>
+              <button class="btn btn-ghost btn-sm" style="color:var(--red);" onclick="event.stopPropagation();requirePin(()=>delProd('${p.id}'))">🗑️</button>
+            </div></div>
+        <div class="pnums"><div class="pnb"><div style="margin-bottom:3px;">${palIco(24,18)}</div><div class="pnv red">${p.palets}</div><div class="pnl">Palets</div></div>
+        <div class="pnb"><div style="font-size:20px;margin-bottom:3px;">👜</div><div class="pnv">${Number(p.sacos).toLocaleString()}</div><div class="pnl">Sacos</div></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--tx3);margin-top:5px;">
+          <span>⏱ ${p.hp}h prod · <strong style="color:var(--amber)">${p.hpar}h</strong> parada</span>${p.op?`<span>👷 ${p.op}</span>`:''}
+        </div>${p.obs?`<div style="font-size:11px;color:var(--tx3);margin-top:4px;border-top:1px solid var(--bd);padding-top:5px;">${p.obs}</div>`:''}
+      </div>`;
+    });
+  });}
+  document.getElementById('prod-hoy-c').innerHTML=html;
+}
+function renderProdHist(){
+  const sorted=[...DB.prod].sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  let html='<div class="il">';
+  if(!sorted.length)html='<div class="empty"><div class="ei">📊</div><p>Sin historial.</p></div>';
+  sorted.forEach(p=>{html+=`<div class="it" onclick="showProdDet('${p.id}')"><div class="it-ic red">🪵</div><div class="ib"><div class="itit">${fd(p.fecha)} · ${p.turno} · ${mc(p.maq)}</div><div class="isub">${p.gen} · ${p.palets} pal · ${Number(p.sacos).toLocaleString()} sacos${p.pub?' · '+pubBdg(p.pub):''}${p.op?' · 👷'+p.op:''}</div></div></div>`;});
+  document.getElementById('prod-hist-c').innerHTML=html+'</div>';
+}
+function renderProdRes(){
+  const byGen={};GEN.forEach(g=>byGen[g]=0);
+  DB.prod.forEach(p=>{if(byGen[p.gen]!==undefined)byGen[p.gen]+=+p.palets||0;});
+  const sG=Object.entries(byGen).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+  const maxP=sG[0]?sG[0][1]:1;
+  let html='<div class="card"><div class="card-title">📊 Palets por género</div>';
+  if(!sG.length)html+='<div class="empty"><div class="ei">📦</div><p>Sin datos.</p></div>';
+  sG.forEach(([g,pal])=>{const p2=Math.round(pal/maxP*100);html+=`<div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span style="color:var(--tx2);font-weight:500;">${g}</span><span style="font-weight:700;color:var(--red)">${pal} pal <span style="color:var(--tx3);font-weight:400;">(${(pal*SPP).toLocaleString()} sacos)</span></span></div><div class="pw"><div class="pf p-red" style="width:${p2}%"></div></div></div>`;});
+  html+='</div>';
+  const byPub={BdB:0,BigMat:0,Sin:0};
+  DB.prod.forEach(p=>{if(p.pub==='BdB'||p.pub==='Ambas')byPub.BdB+=+p.palets||0;if(p.pub==='BigMat'||p.pub==='Ambas')byPub.BigMat+=+p.palets||0;if(!p.pub)byPub.Sin+=+p.palets||0;});
+  html+=`<div class="card"><div class="card-title">🏷️ Palets por publicidad</div><div class="dr"><span class="dl"><span class="pub-bdb">BdB</span></span><span class="dv">${byPub.BdB} pal</span></div><div class="dr"><span class="dl"><span class="pub-bigmat">BigMat</span></span><span class="dv">${byPub.BigMat} pal</span></div><div class="dr"><span class="dl">Sin publicidad</span><span class="dv">${byPub.Sin} pal</span></div></div>`;
+  ['cv05','cv2080'].forEach(mid=>{
+    const rows=DB.prod.filter(p=>p.maq===mid);if(!rows.length)return;
+    const tP=rows.reduce((a,p)=>a+(+p.palets||0),0),tH=rows.reduce((a,p)=>a+(+p.hpar||0),0);
+    html+=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><span style="font-size:14px;font-weight:800;">${mn(mid)}</span><span class="bdg b-gray">${mc(mid)}</span></div><div class="dr"><span class="dl">Total palets</span><span class="dv" style="color:var(--red);font-size:18px;">${tP}</span></div><div class="dr"><span class="dl">Total sacos</span><span class="dv">${(tP*SPP).toLocaleString()}</span></div><div class="dr"><span class="dl">Horas parada</span><span class="dv" style="color:var(--amber)">${tH}h</span></div><div class="dr"><span class="dl">Turnos registrados</span><span class="dv">${rows.length}</span></div></div>`;
+  });
+  document.getElementById('prod-res-c').innerHTML=html;
+}
+function showProdDet(id){
+  const p=DB.prod.find(x=>x.id===id);if(!p)return;
+  document.getElementById('detT').textContent=mc(p.maq)+' · '+p.turno;
+  document.getElementById('detB').innerHTML=`<div class="dr"><span class="dl">Fecha</span><span class="dv">${fd(p.fecha)}</span></div><div class="dr"><span class="dl">Máquina</span><span class="dv">${mn(p.maq)}</span></div><div class="dr"><span class="dl">Género</span><span class="dv">${p.gen}</span></div><div class="dr"><span class="dl">🪵 Palets</span><span class="dv" style="color:var(--red);font-size:18px;">${p.palets}</span></div><div class="dr"><span class="dl">👜 Sacos</span><span class="dv">${Number(p.sacos).toLocaleString()}</span></div><div class="dr"><span class="dl">Publicidad</span><span class="dv">${p.pub?pubBdg(p.pub):'—'}</span></div><div class="dr"><span class="dl">Horas producción</span><span class="dv">${p.hp}h</span></div><div class="dr"><span class="dl">Horas parada</span><span class="dv">${p.hpar}h</span></div><div class="dr"><span class="dl">Operario</span><span class="dv">${p.op||'—'}</span></div>${p.obs?`<div class="dr"><span class="dl">Obs.</span><span class="dv">${p.obs}</span></div>`:''}`;
+  document.getElementById('detA').innerHTML=`<button class="btn btn-outline btn-fw" onclick="closeM('modalDet')">Cerrar</button><button class="btn btn-primary btn-fw" onclick="requirePin(()=>{closeM('modalDet');editProd('${id}')})">✏️ Editar</button><button class="btn btn-ghost btn-sm" style="color:var(--red);" onclick="requirePin(()=>{delProd('${id}');closeM('modalDet')})">🗑️</button>`;
+  openM('modalDet');
+}
+function saveProd(){
+  const palets=+document.getElementById('pr-palets').value;if(!palets){toast('Introduce los palets','err');return;}
+  const eid=document.getElementById('pr-eid').value;
+  const data={maq:document.getElementById('pr-maq').value,fecha:document.getElementById('pr-fecha').value||TODAY,turno:document.getElementById('pr-turno').value,gen:document.getElementById('pr-gen').value,palets,sacos:palets*SPP,hp:+(document.getElementById('pr-hp').value||8),hpar:+(document.getElementById('pr-hpar').value||0),pub:document.getElementById('pr-pub').value,op:document.getElementById('pr-op').value,obs:document.getElementById('pr-obs').value};
+  if(eid){const i=DB.prod.findIndex(x=>x.id===eid);if(i>-1)DB.prod[i]={...DB.prod[i],...data};toast(`✅ ${palets} palets actualizados`,'ok');}
+  else{data.id=uid();DB.prod.push(data);toast(`✅ ${palets} palets registrados`,'ok');}
+  saveDB();closeM('modalProd');document.getElementById('pr-eid').value='';document.getElementById('prodMT').textContent='🏭 Registrar producción';
+  ['pr-palets','pr-sacos','pr-op','pr-obs','pr-hpar'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});document.getElementById('pr-hp').value=8;renderAll();
+}
+function editProd(id){
+  const p=DB.prod.find(x=>x.id===id);if(!p)return;
+  document.getElementById('pr-eid').value=id;document.getElementById('prodMT').textContent='✏️ Editar producción';
+  document.getElementById('pr-fecha').value=p.fecha;document.getElementById('pr-turno').value=p.turno;document.getElementById('pr-maq').value=p.maq;document.getElementById('pr-gen').value=p.gen;document.getElementById('pr-palets').value=p.palets;document.getElementById('pr-sacos').value=p.sacos+' sacos';document.getElementById('pr-hp').value=p.hp;document.getElementById('pr-hpar').value=p.hpar;document.getElementById('pr-pub').value=p.pub||'';document.getElementById('pr-op').value=p.op||'';document.getElementById('pr-obs').value=p.obs||'';openM('modalProd');
+}
+function delProd(id){
+  if(!confirm('¿Eliminar este registro de producción?'))return;
+  DB.prod=DB.prod.filter(x=>x.id!==id);
+  saveDB();renderAll();toast('Registro eliminado','info');
+}
+
+// ---- EMBALAJE ----
+function renderEmbHoy(){
+  const hoy=DB.emb.filter(e=>e.fecha===TODAY);
+  const tPl=hoy.reduce((a,e)=>a+(+e.pl||0),0),tFi=hoy.reduce((a,e)=>a+(+e.fi||0),0);
+  let html=`<button class="btn btn-primary btn-fw" style="margin-bottom:12px;" onclick="requirePin(()=>openM('modalEmb'))">＋ Registrar consumo</button>`;
+  html+=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;"><div class="stk-card"><div style="font-size:13px;margin-bottom:3px;">🎞️</div><div style="font-size:11px;font-weight:600;color:var(--tx2);margin-bottom:3px;">Plástico</div><div class="stk-val">${tPl}</div><div class="stk-lbl">rollos hoy</div>${DB.stock.pgalga?`<div class="galga-pill">${DB.stock.pgalga} µm</div>`:''}</div><div class="stk-card"><div style="font-size:13px;margin-bottom:3px;">🎞️</div><div style="font-size:11px;font-weight:600;color:var(--tx2);margin-bottom:3px;">Film estirable</div><div class="stk-val">${tFi}</div><div class="stk-lbl">rollos hoy</div>${DB.stock.fgalga?`<div class="galga-pill">${DB.stock.fgalga} µm</div>`:''}</div></div>`;
+  if(!hoy.length)html+='<div class="empty"><div class="ei">📦</div><p>Sin registros hoy.</p></div>';
+  else{html+='<div class="il">';hoy.forEach(e=>{html+=`<div class="it"><div class="it-ic blue">🎞️</div><div class="ib"><div class="itit">${e.turno} · ${mc(e.maq)}</div><div class="isub">Plástico: ${e.pl||0}${e.pref?' ('+e.pref+')':''} · Film: ${e.fi||0}${e.fref?' ('+e.fref+')':''}</div>${e.obs?`<div class="isub">${e.obs}</div>`:''}</div><div class="ir"><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();requirePin(()=>editEmb('${e.id}'))">✏️</button><button class="btn btn-ghost btn-sm" style="color:var(--red);" onclick="event.stopPropagation();requirePin(()=>delEmb('${e.id}'))">🗑️</button></div></div>`;});html+='</div>';}
+  document.getElementById('emb-hoy-c').innerHTML=html;
+}
+function renderEmbHist(){
+  const sorted=[...DB.emb].sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  const tPl=DB.emb.reduce((a,e)=>a+(+e.pl||0),0),tFi=DB.emb.reduce((a,e)=>a+(+e.fi||0),0);
+  let html=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;"><div class="stk-card"><div style="font-size:10px;font-weight:700;color:var(--tx3);margin-bottom:3px;">PLÁSTICO TOTAL</div><div class="stk-val">${tPl}</div><div class="stk-lbl">rollos</div></div><div class="stk-card"><div style="font-size:10px;font-weight:700;color:var(--tx3);margin-bottom:3px;">FILM TOTAL</div><div class="stk-val">${tFi}</div><div class="stk-lbl">rollos</div></div></div><div class="il">`;
+  if(!sorted.length)html+='<div class="empty"><div class="ei">📦</div><p>Sin historial.</p></div>';
+  sorted.forEach(e=>{html+=`<div class="it"><div class="it-ic blue">🎞️</div><div class="ib"><div class="itit">${fd(e.fecha)} · ${e.turno} · ${mc(e.maq)}</div><div class="isub">Plástico: ${e.pl||0} · Film: ${e.fi||0}${e.obs?' · '+e.obs:''}</div></div><div class="ir"><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();requirePin(()=>editEmb('${e.id}'))">✏️</button><button class="btn btn-ghost btn-sm" style="color:var(--red);" onclick="event.stopPropagation();requirePin(()=>delEmb('${e.id}'))">🗑️</button></div></div>`;});
+  document.getElementById('emb-hist-c').innerHTML=html+'</div>';
+}
+function saveEmb(){
+  const pl=document.getElementById('emb-pl').value,fi=document.getElementById('emb-fi').value;
+  if(!pl&&!fi){toast('Introduce al menos una cantidad','err');return;}
+  const eid=document.getElementById('emb-eid').value;
+  const data={fecha:document.getElementById('emb-fecha').value||TODAY,turno:document.getElementById('emb-turno').value,maq:document.getElementById('emb-maq').value,pl:+(pl||0),pref:document.getElementById('emb-pref').value,fi:+(fi||0),fref:document.getElementById('emb-fref').value,obs:document.getElementById('emb-obs').value};
+  if(eid){const i=DB.emb.findIndex(x=>x.id===eid);if(i>-1)DB.emb[i]={...DB.emb[i],...data};toast('✅ Embalaje actualizado','ok');}
+  else{data.id=uid();DB.emb.push(data);toast('✅ Consumo registrado','ok');}
+  saveDB();closeM('modalEmb');document.getElementById('emb-eid').value='';document.getElementById('embMT').textContent='📦 Consumo de embalaje';
+  ['emb-pl','emb-fi','emb-pref','emb-fref','emb-obs'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});renderAll();
+}
+function editEmb(id){
+  const e=DB.emb.find(x=>x.id===id);if(!e)return;
+  document.getElementById('emb-eid').value=id;document.getElementById('embMT').textContent='✏️ Editar embalaje';
+  document.getElementById('emb-fecha').value=e.fecha;document.getElementById('emb-turno').value=e.turno;document.getElementById('emb-maq').value=e.maq;document.getElementById('emb-pl').value=e.pl||'';document.getElementById('emb-pref').value=e.pref||'';document.getElementById('emb-fi').value=e.fi||'';document.getElementById('emb-fref').value=e.fref||'';document.getElementById('emb-obs').value=e.obs||'';openM('modalEmb');
+}
+function delEmb(id){
+  if(!confirm('¿Eliminar este registro de embalaje?'))return;
+  DB.emb=DB.emb.filter(x=>x.id!==id);
+  saveDB();renderAll();toast('Eliminado','info');
+}
+
+// ---- STOCK ----
+function switchStkTab(tab,btn){
+  document.getElementById('stk-emb-tab').style.display=tab==='emb'?'block':'none';
+  document.getElementById('stk-pal-tab').style.display=tab==='pal'?'block':'none';
+  document.querySelectorAll('#modalStkEdit .tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+}
+function openStockModal(){
+  const s=DB.stock;
+  ['stk-pl','stk-pgalga','stk-pancho','stk-pprov','stk-fi','stk-fgalga','stk-fancho','stk-fprov'].forEach(id=>{
+    const map={pl:s.pl,pgalga:s.pgalga,pancho:s.pancho,pprov:s.pprov,fi:s.fi,fgalga:s.fgalga,fancho:s.fancho,fprov:s.fprov};
+    const k=id.replace('stk-','');const el=document.getElementById(id);if(el)el.value=map[k]||'';
+  });
+  const pg=s.paletGen||{};
+  document.getElementById('stk-gen-inputs').innerHTML=GEN.map(g=>`<div class="gsr"><span class="gsr-name">${g}</span><input class="gsr-input" type="number" min="0" value="${+(pg[g]||0)}" id="stkgen-${g.replace(/\s/g,'_')}"><span class="gsr-unit">pal</span></div>`).join('');
+  switchStkTab('emb',document.getElementById('stk-tab-emb'));
+  const el=document.getElementById('modalStkEdit');el.style.display='flex';requestAnimationFrame(()=>el.classList.add('open'));
+}
+function saveStockEmb(){
+  DB.stock.pl=+(document.getElementById('stk-pl').value||0);DB.stock.pgalga=document.getElementById('stk-pgalga').value;DB.stock.pancho=document.getElementById('stk-pancho').value;DB.stock.pprov=document.getElementById('stk-pprov').value;DB.stock.fi=+(document.getElementById('stk-fi').value||0);DB.stock.fgalga=document.getElementById('stk-fgalga').value;DB.stock.fancho=document.getElementById('stk-fancho').value;DB.stock.fprov=document.getElementById('stk-fprov').value;
+  saveDB();closeM('modalStkEdit');renderAll();toast('✅ Stock embalaje actualizado','ok');
+}
+function saveStockPalets(){
+  if(!DB.stock.paletGen)DB.stock.paletGen={};
+  GEN.forEach(g=>{const el=document.getElementById('stkgen-'+g.replace(/\s/g,'_'));if(el)DB.stock.paletGen[g]=+(el.value||0);});
+  saveDB();closeM('modalStkEdit');renderAll();toast('✅ Stock palets actualizado','ok');
+}
+function renderStkPanel(){
+  const s=DB.stock,pg=s.paletGen||{};
+  const hace7=new Date(TODAY);hace7.setDate(hace7.getDate()-7);const h7=hace7.toISOString().split('T')[0];
+  const plH=DB.emb.filter(e=>e.fecha===TODAY).reduce((a,e)=>a+(+e.pl||0),0);
+  const fiH=DB.emb.filter(e=>e.fecha===TODAY).reduce((a,e)=>a+(+e.fi||0),0);
+  const plS=DB.emb.filter(e=>e.fecha>=h7).reduce((a,e)=>a+(+e.pl||0),0);
+  const fiS=DB.emb.filter(e=>e.fecha>=h7).reduce((a,e)=>a+(+e.fi||0),0);
+  const totPG=GEN.reduce((a,g)=>a+(+(pg[g]||0)),0);
+  function bar(v,max){const c=ncol(v);const pct=Math.min(100,Math.round(v/max*100));return`<div class="pw" style="height:8px;border-radius:4px;margin-bottom:8px;"><div class="pf p-${c}" style="width:${pct}%;height:100%;border-radius:4px;"></div></div>`;}
+  let html=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;"><span style="font-size:14px;font-weight:800;">🗄️ Stock de materiales</span><button class="btn btn-outline btn-sm" onclick="requirePin(openStockModal)">✏️ Editar</button></div>`;
+  html+=`<div class="card" style="border-left:3px solid #2563EB;border-radius:0 var(--r) var(--r) 0;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div style="display:flex;align-items:center;gap:7px;">${filmIco(18)}<span style="font-size:13px;font-weight:700;">Plástico transparente</span></div><span class="bdg b-${ncol(s.pl||0)}">${(s.pl||0)<5?'⚠️ Bajo':(s.pl||0)<15?'Medio':'OK'}</span></div>${bar(s.pl||0,60)}<div style="display:flex;align-items:baseline;gap:6px;margin-bottom:10px;"><span style="font-size:30px;font-weight:800;color:#2563EB;">${s.pl||0}</span><span style="font-size:12px;color:var(--tx3);">bobinas en stock</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;"><div class="stk-card" style="padding:8px;"><div style="font-size:9px;color:var(--tx3);font-weight:700;text-transform:uppercase;">Galga</div><div style="font-size:16px;font-weight:800;color:#2563EB;">${s.pgalga||'—'}<span style="font-size:10px;color:var(--tx3);"> µm</span></div></div><div class="stk-card" style="padding:8px;"><div style="font-size:9px;color:var(--tx3);font-weight:700;text-transform:uppercase;">Anchura</div><div style="font-size:16px;font-weight:800;color:#2563EB;">${s.pancho||'—'}<span style="font-size:10px;color:var(--tx3);"> mm</span></div></div></div><div class="dr"><span class="dl">Consumo hoy</span><span class="dv" style="color:var(--amber)">${plH} bob.</span></div><div class="dr"><span class="dl">Consumo 7 días</span><span class="dv">${plS} bob.</span></div>${s.pprov?`<div class="dr"><span class="dl">Proveedor</span><span class="dv">${s.pprov}</span></div>`:''}</div>`;
+  html+=`<div class="card" style="border-left:3px solid #2563EB;border-radius:0 var(--r) var(--r) 0;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div style="display:flex;align-items:center;gap:7px;">${filmIco(18)}<span style="font-size:13px;font-weight:700;">Film estirable</span></div><span class="bdg b-${ncol(s.fi||0)}">${(s.fi||0)<5?'⚠️ Bajo':(s.fi||0)<15?'Medio':'OK'}</span></div>${bar(s.fi||0,60)}<div style="display:flex;align-items:baseline;gap:6px;margin-bottom:10px;"><span style="font-size:30px;font-weight:800;color:#2563EB;">${s.fi||0}</span><span style="font-size:12px;color:var(--tx3);">bobinas en stock</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;"><div class="stk-card" style="padding:8px;"><div style="font-size:9px;color:var(--tx3);font-weight:700;text-transform:uppercase;">Galga</div><div style="font-size:16px;font-weight:800;color:#2563EB;">${s.fgalga||'—'}<span style="font-size:10px;color:var(--tx3);"> µm</span></div></div><div class="stk-card" style="padding:8px;"><div style="font-size:9px;color:var(--tx3);font-weight:700;text-transform:uppercase;">Anchura</div><div style="font-size:16px;font-weight:800;color:#2563EB;">${s.fancho||'—'}<span style="font-size:10px;color:var(--tx3);"> mm</span></div></div></div><div class="dr"><span class="dl">Consumo hoy</span><span class="dv" style="color:var(--amber)">${fiH} bob.</span></div><div class="dr"><span class="dl">Consumo 7 días</span><span class="dv">${fiS} bob.</span></div>${s.fprov?`<div class="dr"><span class="dl">Proveedor</span><span class="dv">${s.fprov}</span></div>`:''}</div>`;
+  html+=`<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;"><div style="display:flex;align-items:center;gap:7px;">${palIco(22,17)}<span style="font-size:13px;font-weight:700;">Palets por género</span></div><span class="bdg b-red">${totPG} pal total</span></div>${GEN.map(g=>{const q=+(pg[g]||0),maxG=Math.max(...GEN.map(x=>+(pg[x]||0)),1);const pct2=Math.round(q/maxG*100);const c=q===0?'tx3':q<5?'red':q<20?'amber':'green';return`<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--bd);"><span style="flex:1;font-size:11px;color:var(--tx2);font-weight:500;">${g}</span><div style="width:55px;"><div class="pw"><div class="pf p-${q<5?'red':q<20?'amber':'green'}" style="width:${pct2}%;"></div></div></div><span style="font-size:15px;font-weight:800;color:var(--${c});min-width:30px;text-align:right;">${q}</span><span style="font-size:10px;color:var(--tx3);width:22px;font-weight:600;">pal</span></div>`;}).join('')}</div>`;
+  html+=`<div class="card"><div class="card-title">🔔 Alertas de stock</div>${(s.pl||0)<5?`<div class="al al-red"><span class="al-ico">🚨</span><div><strong>Plástico transparente MUY BAJO</strong> — ${s.pl||0} bobinas.</div></div>`:''}${(s.pl||0)>=5&&(s.pl||0)<15?`<div class="al al-amber"><span class="al-ico">⚠️</span><div>Plástico transparente nivel medio (${s.pl||0} bob.).</div></div>`:''}${(s.fi||0)<5?`<div class="al al-red"><span class="al-ico">🚨</span><div><strong>Film estirable MUY BAJO</strong> — ${s.fi||0} bobinas.</div></div>`:''}${(s.fi||0)>=5&&(s.fi||0)<15?`<div class="al al-amber"><span class="al-ico">⚠️</span><div>Film estirable nivel medio (${s.fi||0} bob.).</div></div>`:''}${GEN.filter(g=>{const q=+(pg[g]||0);return q>0&&q<5;}).map(g=>`<div class="al al-amber"><span class="al-ico">⚠️</span><div>Palets <strong>${g}</strong> bajos (${pg[g]||0} pal).</div></div>`).join('')}${(s.pl||0)>=15&&(s.fi||0)>=15&&GEN.every(g=>+(pg[g]||0)>=5||+(pg[g]||0)===0)?'<div class="al al-green"><span class="al-ico">✅</span><div>Todos los materiales con stock suficiente.</div></div>':''}</div>`;
+  document.getElementById('stk-panel-c').innerHTML=html;
+}
+
+// ---- OTs ----
+function renderOTs(){
+  const sorted=[...DB.ots].sort((a,b)=>{const po={Alta:0,Media:1,Baja:2};const so={Abierta:0,'En progreso':1,'Espera repuesto':2,Cerrada:3};return(so[a.est]-so[b.est])||(po[a.prio]-po[b.prio]);});
+  let html=`<button class="btn btn-primary btn-fw" style="margin-bottom:12px;" onclick="requirePin(()=>openM('modalOT'))">＋ Nueva OT</button><div class="il">`;
+  if(!sorted.length)html+='<div class="empty"><div class="ei">🔧</div><p>Sin órdenes de trabajo.</p></div>';
+  sorted.forEach(o=>{html+=`<div class="it" onclick="showOTDet('${o.id}')"><div class="it-ic ${o.tipo==='Correctivo'?'red':'blue'}">${o.tipo==='Correctivo'?'🔴':'🔵'}</div><div class="ib"><div class="itit">${o.num} · ${mc(o.maq)}</div><div class="isub">${o.tipo} · ${o.tec||'Sin asignar'} · ${fd(o.fecha)}</div><div class="isub">${o.desc.slice(0,55)}${o.desc.length>55?'...':''}</div></div><div class="ir">${prioBdg(o.prio)}${estBdg(o.est)}</div></div>`;});
+  document.getElementById('mant-ots-c').innerHTML=html+'</div>';
+}
+function showOTDet(id){
+  const o=DB.ots.find(x=>x.id===id);if(!o)return;
+  document.getElementById('detT').textContent=o.num+' — '+o.tipo;
+  document.getElementById('detB').innerHTML=`<div class="dr"><span class="dl">Máquina</span><span class="dv">${mn(o.maq)}</span></div><div class="dr"><span class="dl">Tipo</span><span class="dv">${o.tipo}</span></div><div class="dr"><span class="dl">Prioridad</span><span class="dv">${prioBdg(o.prio)}</span></div><div class="dr"><span class="dl">Estado</span><span class="dv">${estBdg(o.est)}</span></div><div class="dr"><span class="dl">Técnico</span><span class="dv">${o.tec||'—'}</span></div><div class="dr"><span class="dl">Fecha</span><span class="dv">${fd(o.fecha)}</span></div><div class="dr"><span class="dl">Tiempo</span><span class="dv">${o.t||'—'}h</span></div><div class="dr"><span class="dl">Descripción</span><span class="dv">${o.desc}</span></div>${o.obs?`<div class="dr"><span class="dl">Obs.</span><span class="dv">${o.obs}</span></div>`:''}`;
+  document.getElementById('detA').innerHTML=`<button class="btn btn-outline btn-fw" onclick="closeM('modalDet')">Cerrar</button><button class="btn btn-primary btn-fw" onclick="requirePin(()=>{closeM('modalDet');editOT('${id}')})">✏️ Editar</button>${o.est!=='Cerrada'?`<button class="btn btn-success btn-fw" onclick="requirePin(()=>closeOT('${id}'))">✅ Cerrar OT</button>`:''}`;
+  openM('modalDet');
+}
+function saveOT(){
+  const desc=document.getElementById('ot-desc').value.trim();if(!desc){toast('Escribe una descripción','err');return;}
+  const eid=document.getElementById('ot-eid').value;
+  const data={maq:document.getElementById('ot-maq').value,tipo:document.getElementById('ot-tipo').value,prio:document.getElementById('ot-prio').value,desc,tec:document.getElementById('ot-tec').value,t:document.getElementById('ot-t').value,fecha:document.getElementById('ot-fecha').value||TODAY,est:document.getElementById('ot-est').value,obs:document.getElementById('ot-obs').value};
+  if(eid){const i=DB.ots.findIndex(x=>x.id===eid);if(i>-1)DB.ots[i]={...DB.ots[i],...data};toast('✅ OT actualizada','ok');}
+  else{data.id=uid();data.num=`OT-${pad(DB.meta.otN++)}`;DB.ots.push(data);toast(`✅ ${data.num} creada`,'ok');}
+  saveDB();closeM('modalOT');document.getElementById('ot-eid').value='';document.getElementById('otMT').textContent='🔧 Nueva orden de trabajo';
+  ['ot-desc','ot-tec','ot-t','ot-obs'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});renderOTs();renderDash();
+}
+function editOT(id){
+  const o=DB.ots.find(x=>x.id===id);if(!o)return;
+  document.getElementById('ot-eid').value=id;document.getElementById('otMT').textContent='✏️ Editar '+o.num;
+  document.getElementById('ot-maq').value=o.maq;document.getElementById('ot-tipo').value=o.tipo;document.getElementById('ot-prio').value=o.prio;document.getElementById('ot-desc').value=o.desc;document.getElementById('ot-tec').value=o.tec||'';document.getElementById('ot-t').value=o.t||'';document.getElementById('ot-fecha').value=o.fecha||TODAY;document.getElementById('ot-est').value=o.est;document.getElementById('ot-obs').value=o.obs||'';openM('modalOT');
+}
+function closeOT(id){const o=DB.ots.find(x=>x.id===id);if(!o)return;o.est='Cerrada';saveDB();closeM('modalDet');renderOTs();renderDash();toast('✅ OT '+o.num+' cerrada','ok');}
+
+// ---- PM ----
+function renderPM(){
+  const sorted=[...DB.pm].sort((a,b)=>du(a.fecha)-du(b.fecha));
+  let html=`<button class="btn btn-outline btn-fw" style="margin-bottom:12px;" onclick="requirePin(()=>openM('modalPM'))">＋ Nueva tarea PM</button><div class="il">`;
+  if(!sorted.length)html+='<div class="empty"><div class="ei">🗓️</div><p>Sin plan de mantenimiento.</p></div>';
+  sorted.forEach(p=>{
+    const d=du(p.fecha),col=d<0?'red':d<=5?'amber':'green';
+    html+=`<div class="it">
+      <div class="it-ic ${col}">${d<0?'🔴':d<=5?'🟡':'🟢'}</div>
+      <div class="ib"><div class="itit">${mc(p.maq)} · ${p.desc}</div>
+        <div class="isub">Cada ${p.freq}d · ${p.t}h · ${p.tec||'—'}</div></div>
+      <div class="ir">
+        <span class="bdg b-${col}">${d<0?Math.abs(d)+'d venc.':d+'d'}</span>
+        <span style="font-size:10px;color:var(--tx3);">${fd(p.fecha)}</span>
+        <div style="display:flex;gap:4px;margin-top:4px;">
+          <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();requirePin(()=>editPM('${p.id}'))">✏️</button>
+          <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();requirePin(()=>completePM('${p.id}'))">✅</button>
+          <button class="btn btn-ghost btn-sm" style="color:var(--red);" onclick="event.stopPropagation();requirePin(()=>delPM('${p.id}'))">🗑️</button>
+        </div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('mant-plan-c').innerHTML=html+'</div>';
+}
+function savePM(){
+  const desc=document.getElementById('pm-desc').value.trim();if(!desc){toast('Escribe descripción','err');return;}
+  const eid=document.getElementById('pm-eid').value;
+  const data={maq:document.getElementById('pm-maq').value,desc,freq:+(document.getElementById('pm-freq').value||30),fecha:document.getElementById('pm-fecha').value||ad2(TODAY,30),t:+(document.getElementById('pm-t').value||1),tec:document.getElementById('pm-tec').value};
+  if(eid){const i=DB.pm.findIndex(x=>x.id===eid);if(i>-1)DB.pm[i]={...DB.pm[i],...data};toast('✅ PM actualizado','ok');}
+  else{data.id=uid();DB.pm.push(data);toast('✅ Tarea PM añadida','ok');}
+  saveDB();closeM('modalPM');document.getElementById('pm-eid').value='';document.getElementById('pmMT').textContent='🗓️ Tarea preventivo';
+  ['pm-desc','pm-freq','pm-fecha','pm-t','pm-tec'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});renderPM();renderDash();
+}
+function editPM(id){
+  const p=DB.pm.find(x=>x.id===id);if(!p)return;
+  document.getElementById('pm-eid').value=id;document.getElementById('pmMT').textContent='✏️ Editar tarea PM';
+  document.getElementById('pm-maq').value=p.maq;document.getElementById('pm-desc').value=p.desc;document.getElementById('pm-freq').value=p.freq;document.getElementById('pm-fecha').value=p.fecha||'';document.getElementById('pm-t').value=p.t;document.getElementById('pm-tec').value=p.tec||'';openM('modalPM');
+}
+function completePM(id){
+  const p=DB.pm.find(x=>x.id===id);if(!p)return;
+  if(!confirm(`¿Marcar como ejecutado?\n"${p.desc}"\nSe reprogramará en ${p.freq} días.`))return;
+  p.fecha=ad2(TODAY,p.freq);saveDB();renderPM();renderDash();toast('✅ PM ejecutado · próxima: '+fd(p.fecha),'ok');
+}
+function delPM(id){if(!confirm('¿Eliminar esta tarea PM?'))return;DB.pm=DB.pm.filter(x=>x.id!==id);saveDB();renderPM();renderDash();toast('PM eliminado','info');}
+
+// ---- PARADAS ----
+function renderParadas(){
+  const act=DB.paradas.filter(p=>!p.fin);
+  const hist=[...DB.paradas].sort((a,b)=>b.ini.localeCompare(a.ini));
+  let html=`<button class="btn btn-danger btn-fw" style="margin-bottom:12px;" onclick="requirePin(()=>openM('modalParada'))">⏸️ Registrar parada</button>`;
+  if(act.length){html+=`<div class="stit" style="color:var(--red);">⚡ Paradas activas</div>`;act.forEach(p=>{const mins=Math.round((Date.now()-new Date(p.ini))/60000);html+=`<div class="card" style="border:2px solid var(--red);margin-bottom:10px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span style="font-size:14px;font-weight:800;">${mc(p.maq)} — ${p.tipo}</span><span class="bdg b-red">🔴 Activa</span></div><div style="font-size:34px;font-weight:800;color:var(--red);text-align:center;padding:8px 0;font-family:'JetBrains Mono',monospace;">${Math.floor(mins/60)}h ${mins%60}m</div><div style="font-size:12px;color:var(--tx2);margin-bottom:10px;">${p.desc}</div><div style="display:flex;gap:8px;"><button class="btn btn-success btn-fw" onclick="requirePin(()=>cerrarParada('${p.id}'))">✅ Cerrar parada</button><button class="btn btn-ghost btn-sm" onclick="requirePin(()=>editParada('${p.id}'))">✏️</button></div></div>`;});}
+  html+=`<div class="stit">Historial</div><div class="il">`;
+  if(!hist.length)html+='<div class="empty"><div class="ei">⏸️</div><p>Sin paradas registradas.</p></div>';
+  hist.forEach(p=>{
+    const dur=p.dur?Math.floor(p.dur/60)+'h '+p.dur%60+'m':'Activa';
+    html+=`<div class="it">
+      <div class="it-ic ${p.fin?'gray':'red'}">${p.fin?'⬛':'🔴'}</div>
+      <div class="ib"><div class="itit">${p.num} · ${mc(p.maq)}</div>
+        <div class="isub">${p.tipo} · ${fdt(p.ini)} · ${p.turno}</div>
+        <div class="isub">${p.desc}</div></div>
+      <div class="ir">
+        <span class="bdg ${p.fin?'b-gray':'b-red'}">${dur}</span>
+        <div style="display:flex;gap:4px;margin-top:4px;">
+          <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();requirePin(()=>editParada('${p.id}'))">✏️</button>
+          <button class="btn btn-ghost btn-sm" style="color:var(--red);" onclick="event.stopPropagation();requirePin(()=>delParada('${p.id}'))">🗑️</button>
+        </div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('mant-par-c').innerHTML=html+'</div>';
+}
+function saveParada(){
+  const desc=document.getElementById('par-desc').value.trim();if(!desc){toast('Escribe descripción','err');return;}
+  const ini=document.getElementById('par-ini').value||NOWDT;
+  const fin=document.getElementById('par-fin').value;
+  const dur=fin&&ini?Math.round((new Date(fin)-new Date(ini))/60000):null;
+  const eid=document.getElementById('par-eid').value;
+  const data={maq:document.getElementById('par-maq').value,tipo:document.getElementById('par-tipo').value,turno:document.getElementById('par-turno').value,ini,fin:fin||null,desc,acc:document.getElementById('par-acc').value,dur};
+  if(eid){const i=DB.paradas.findIndex(x=>x.id===eid);if(i>-1)DB.paradas[i]={...DB.paradas[i],...data};toast('✅ Parada actualizada','ok');}
+  else{data.id=uid();data.num=`PAR-${pad(DB.meta.parN++,3)}`;DB.paradas.push(data);toast('⏸️ Parada '+data.num+' registrada','info');}
+  saveDB();closeM('modalParada');document.getElementById('par-eid').value='';document.getElementById('parMT').textContent='⏸️ Registrar parada';
+  ['par-desc','par-acc','par-fin'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});document.getElementById('par-ini').value=NOWDT;renderParadas();renderDash();
+}
+function editParada(id){
+  const p=DB.paradas.find(x=>x.id===id);if(!p)return;
+  document.getElementById('par-eid').value=id;document.getElementById('parMT').textContent='✏️ Editar '+p.num;
+  document.getElementById('par-maq').value=p.maq;document.getElementById('par-tipo').value=p.tipo;document.getElementById('par-turno').value=p.turno;document.getElementById('par-ini').value=p.ini;document.getElementById('par-fin').value=p.fin||'';document.getElementById('par-desc').value=p.desc;document.getElementById('par-acc').value=p.acc||'';openM('modalParada');
+}
+function delParada(id){if(!confirm('¿Eliminar esta parada?'))return;DB.paradas=DB.paradas.filter(x=>x.id!==id);saveDB();renderParadas();renderDash();toast('Parada eliminada','info');}
+function cerrarParada(id){
+  const p=DB.paradas.find(x=>x.id===id);if(!p)return;
+  const now=new Date().toISOString().slice(0,16);p.fin=now;p.dur=Math.round((new Date(now)-new Date(p.ini))/60000);
+  saveDB();renderParadas();renderDash();toast('✅ Parada cerrada · '+Math.floor(p.dur/60)+'h '+p.dur%60+'m','ok');
+}
+
+// ---- CONFIG ----
+function renderCfg(){
+  const tP=DB.prod.reduce((a,p)=>a+(+p.palets||0),0);
+  document.getElementById('cfg-c').innerHTML=`
+    <!-- ESCUDO con barra negra -->
+    <div style="background:#111827;border-radius:var(--r);margin-bottom:10px;overflow:hidden;">
+      <div style="display:flex;align-items:center;gap:14px;padding:18px 16px;">
+        <!-- Escudo Cas Vilafranquer fiel al original -->
+        <svg width="64" height="64" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sombra -->
+          <ellipse cx="130" cy="252" rx="55" ry="6" fill="rgba(0,0,0,.15)"/>
+          <!-- Escudo principal -->
+          <path d="M130 12 C130 12 200 32 210 38 L210 135 C210 185 130 248 130 248 C130 248 50 185 50 135 L50 38 C60 32 130 12 130 12Z" fill="#fff" stroke="#1a1a1a" stroke-width="6"/>
+          <!-- Borde interior escudo -->
+          <path d="M130 22 C130 22 198 40 207 46 L207 135 C207 182 130 238 130 238 C130 238 53 182 53 135 L53 46 C62 40 130 22 130 22Z" fill="none" stroke="#1a1a1a" stroke-width="2.5"/>
+          <!-- Muescas superiores del escudo (silueta almenada) -->
+          <path d="M50 38 Q60 28 72 34 Q84 22 96 30 Q108 18 120 26 L130 22 L140 26 Q152 18 164 30 Q176 22 188 34 Q200 28 210 38" fill="none" stroke="#1a1a1a" stroke-width="4.5"/>
+          <!-- Cinta izquierda - parte trasera -->
+          <path d="M44 118 Q10 108 8 88 Q6 68 22 62 L52 78 Q38 88 40 102 Q42 112 50 116Z" fill="#9B2335" stroke="#7B1C28" stroke-width="1"/>
+          <!-- Cinta derecha - parte trasera -->
+          <path d="M216 118 Q250 108 252 88 Q254 68 238 62 L208 78 Q222 88 220 102 Q218 112 210 116Z" fill="#9B2335" stroke="#7B1C28" stroke-width="1"/>
+          <!-- CINTA CENTRAL PRINCIPAL -->
+          <path d="M44 118 Q88 98 130 101 Q172 98 216 118 Q172 142 130 139 Q88 142 44 118Z" fill="#C0392B" stroke="#922B21" stroke-width="2"/>
+          <!-- Sombra interna cinta -->
+          <path d="M44 118 Q88 108 130 111 Q172 108 216 118" fill="none" stroke="#E74C3C" stroke-width="1.5" opacity=".5"/>
+          <!-- Lazo inferior izquierda -->
+          <path d="M52 185 Q30 200 18 224 Q35 212 50 218 Q52 200 52 185Z" fill="#C0392B" stroke="#922B21" stroke-width="1.5"/>
+          <path d="M52 185 Q40 175 38 160 L50 162 Q54 175 52 185Z" fill="#9B2335" stroke="#7B1C28" stroke-width="1"/>
+          <!-- Lazo inferior derecha -->
+          <path d="M208 185 Q230 200 242 224 Q225 212 210 218 Q208 200 208 185Z" fill="#C0392B" stroke="#922B21" stroke-width="1.5"/>
+          <path d="M208 185 Q220 175 222 160 L210 162 Q206 175 208 185Z" fill="#9B2335" stroke="#7B1C28" stroke-width="1"/>
+          <!-- Cinta izquierda - parte delantera -->
+          <path d="M50 116 Q34 125 30 140 Q28 155 38 160 L52 185 Q60 160 55 140 Q53 128 50 116Z" fill="#C0392B" stroke="#922B21" stroke-width="1.5"/>
+          <!-- Cinta derecha - parte delantera -->
+          <path d="M210 116 Q226 125 230 140 Q232 155 222 160 L208 185 Q200 160 205 140 Q207 128 210 116Z" fill="#C0392B" stroke="#922B21" stroke-width="1.5"/>
+          <!-- Texto "Cas" en cursiva elegante -->
+          <text x="130" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="46" font-style="italic" font-weight="700" fill="#111">Cas</text>
+          <!-- Texto VILAFRANQUER sobre la cinta -->
+          <text x="130" y="126" text-anchor="middle" font-family="Arial Narrow,Arial,sans-serif" font-size="14.5" font-weight="900" fill="#fff" letter-spacing="1.8">VILAFRANQUER</text>
+          <!-- Año bajo la cinta -->
+          <text x="130" y="165" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#333" letter-spacing="2">· 1972 ·</text>
+        </svg>
+        <div>
+          <div style="font-size:20px;font-weight:900;color:#C0392B;letter-spacing:.3px;">Cas Vilafranquer</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;">Producció &amp; Manteniment</div>
+          <div style="font-size:10px;color:rgba(255,255,255,.3);margin-top:2px;">des de 1972</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📊 Estadísticas</div>
+      <div class="dr"><span class="dl">Total palets producidos</span><span class="dv" style="color:var(--red);font-size:18px;">${tP}</span></div>
+      <div class="dr"><span class="dl">Total sacos</span><span class="dv">${(tP*SPP).toLocaleString()}</span></div>
+      <div class="dr"><span class="dl">Turnos registrados</span><span class="dv">${DB.prod.length}</span></div>
+      <div class="dr"><span class="dl">Registros embalaje</span><span class="dv">${DB.emb.length}</span></div>
+      <div class="dr"><span class="dl">OTs totales</span><span class="dv">${DB.ots.length}</span></div>
+      <div class="dr"><span class="dl">Paradas registradas</span><span class="dv">${DB.paradas.length}</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔑 Contraseña de edición</div>
+      <p style="font-size:12px;color:var(--tx3);margin-bottom:12px;">Cambia la contraseña que se usa para desbloquear la edición.</p>
+      <div class="fg"><label>Contraseña actual</label>
+        <div class="pwd-field-wrap">
+          <input id="cfg-pwd-actual" type="password" placeholder="Contraseña actual" maxlength="10">
+          <span class="pwd-toggle" onclick="togglePwdVis('cfg-pwd-actual',this)">👁️</span>
+        </div>
+      </div>
+      <div class="fg"><label>Nueva contraseña (solo números)</label>
+        <div class="pwd-field-wrap">
+          <input id="cfg-pwd-nueva" type="password" placeholder="Nueva contraseña" maxlength="6" pattern="[0-9]*" inputmode="numeric">
+          <span class="pwd-toggle" onclick="togglePwdVis('cfg-pwd-nueva',this)">👁️</span>
+        </div>
+      </div>
+      <div class="fg"><label>Confirmar nueva contraseña</label>
+        <div class="pwd-field-wrap">
+          <input id="cfg-pwd-confirm" type="password" placeholder="Repite la nueva contraseña" maxlength="6" pattern="[0-9]*" inputmode="numeric">
+          <span class="pwd-toggle" onclick="togglePwdVis('cfg-pwd-confirm',this)">👁️</span>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-fw" onclick="cambiarPassword()">💾 Cambiar contraseña</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">⚡ Acciones</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn btn-outline btn-fw" onclick="exportCSV()">📤 Exportar CSV</button>
+        <button class="btn btn-danger btn-fw" onclick="requirePin(resetAll)">🗑️ Borrar todos los datos</button>
+      </div>
+    </div>
+  `;
+}
+
+function togglePwdVis(id,btn){
+  const el=document.getElementById(id);
+  if(!el)return;
+  if(el.type==='password'){el.type='text';btn.textContent='🙈';}
+  else{el.type='password';btn.textContent='👁️';}
+}
+
+function cambiarPassword(){
+  const actual=document.getElementById('cfg-pwd-actual').value;
+  const nueva=document.getElementById('cfg-pwd-nueva').value;
+  const confirm=document.getElementById('cfg-pwd-confirm').value;
+  if(actual!==DB.cfg.pwd){toast('❌ Contraseña actual incorrecta','err');return;}
+  if(!nueva||nueva.length<4){toast('❌ La nueva contraseña debe tener al menos 4 dígitos','err');return;}
+  if(!/^\d+$/.test(nueva)){toast('❌ Solo se permiten números','err');return;}
+  if(nueva!==confirm){toast('❌ Las contraseñas no coinciden','err');return;}
+  DB.cfg.pwd=nueva;
+  saveDB();
+  updateLockUI();
+  ['cfg-pwd-actual','cfg-pwd-nueva','cfg-pwd-confirm'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  toast('✅ Contraseña cambiada correctamente','ok');
+}
+
+function exportCSV(){
+  const rows=[['Tipo','Fecha','Turno','Máquina','Género','Palets','Sacos','Publicidad','Obs']];
+  DB.prod.forEach(p=>rows.push(['Prod',p.fecha,p.turno,mc(p.maq),p.gen,p.palets,p.sacos,p.pub||'',p.obs]));
+  DB.emb.forEach(e=>rows.push(['Embalaje',e.fecha,e.turno,mc(e.maq),'',e.pl,'Film:'+e.fi,'',e.obs]));
+  DB.ots.forEach(o=>rows.push(['OT',o.fecha,'',mc(o.maq),o.desc,'','',o.est+' '+o.prio,o.obs]));
+  const csv=rows.map(r=>r.map(v=>`"${v||''}"`).join(',')).join('\n');
+  const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download='casvilafranquer.csv';a.click();
+  toast('📤 CSV exportado','info');
+}
+function resetAll(){
+  if(!confirm('¿Borrar todos los datos?'))return;if(!confirm('¿Seguro? Acción irreversible.'))return;
+  const pwd=DB.cfg.pwd;
+  DB={prod:[],emb:[],ots:[],paradas:[],pm:[],stock:{pl:0,pgalga:'',pancho:'',pprov:'',fi:0,fgalga:'',fancho:'',fprov:'',paletGen:{}},cfg:{pwd},meta:{otN:1,parN:1}};
+  seed();DB.cfg.pwd=pwd;saveDB();init();toast('✅ Datos reiniciados','ok');
+}
+
+// ---- UI ----
+function showPanel(n,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+n).classList.add('active');
+  if(btn)btn.classList.add('active');
+  document.getElementById('mainContent').scrollTop=0;
+}
+function setTab(panel,tab,btn){
+  ['hoy','hist','res','ots','plan','par'].forEach(t=>{const el=document.getElementById(panel+'-'+t);if(el)el.style.display='none';});
+  const el=document.getElementById(panel+'-'+tab);if(el)el.style.display='block';
+  btn.closest('.tabs').querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function openM(id){const el=document.getElementById(id);if(!el)return;el.style.display='flex';requestAnimationFrame(()=>el.classList.add('open'));}
+function closeM(id){const el=document.getElementById(id);if(!el)return;el.classList.remove('open');setTimeout(()=>el.style.display='none',220);}
+document.querySelectorAll('.mo').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeM(o.id);}));
+window.addEventListener('load',()=>loadDB());
+</script>
+</body>
+</html>
